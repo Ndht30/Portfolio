@@ -1,0 +1,14 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# Claude Code (fichiers locaux)
+.claude/worktrees/
+.claude/settings.local.json

@@ -49,14 +49,14 @@ window.addEventListener('scroll', () => {
     let current = '';
     sections.forEach(section => {
         const sectionTop = section.offsetTop;
-        if (pageYOffset >= sectionTop - 200) {
+        if (window.scrollY >= sectionTop - 200) {
             current = section.getAttribute('id');
         }
     });
 
     navLinks.forEach(link => {
         link.style.color = 'var(--color-text)';
-        if (link.getAttribute('href').includes(current)) {
+        if (current && link.getAttribute('href') === '#' + current) {
             link.style.color = 'var(--color-accent)';
         }
     });
@@ -139,40 +139,40 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // ANIMATION COMPTEURS STATS
-function animateStats() {
-    const stats = document.querySelectorAll('.stat-number');
+// Valeur finale lue dans data-target ; suffixe facultatif via data-suffix (ex. data-suffix="+").
+function animateStat(stat) {
+    const finalValue = parseInt(stat.dataset.target, 10);
+    if (Number.isNaN(finalValue)) return;
+    const suffix = stat.dataset.suffix || '';
+    const duration = 2000; // 2 secondes
+    let startTime = null;
 
-    stats.forEach(stat => {
-        const finalValue = parseInt(stat.textContent);
-        const duration = 2000; // 2 secondes
-        let startTime = null;
+    function updateCounter(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
 
-        function updateCounter(timestamp) {
-            if (!startTime) startTime = timestamp;
-            const progress = Math.min((timestamp - startTime) / duration, 1);
+        const currentValue = Math.floor(finalValue * easeOutQuart(progress));
+        stat.textContent = currentValue + suffix;
 
-            const currentValue = Math.floor(finalValue * easeOutQuart(progress));
-            stat.textContent = currentValue + '+';
-
-            if (progress < 1) {
-                requestAnimationFrame(updateCounter);
-            }
+        if (progress < 1) {
+            requestAnimationFrame(updateCounter);
         }
+    }
 
-        requestAnimationFrame(updateCounter);
-    });
+    requestAnimationFrame(updateCounter);
 }
 
 function easeOutQuart(t) {
     return 1 - (--t) * t * t * t;
 }
 
-// Observer pour déclencher l'animation au scroll
+// Observer pour déclencher l'animation au scroll (une seule fois par stat)
 const statsObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.closest('.stat')?.classList.add('animate');
-            animateStats();
+            entry.target.classList.add('animate');
+            const number = entry.target.querySelector('.stat-number');
+            if (number) animateStat(number);
             statsObserver.unobserve(entry.target);
         }
     });
@@ -181,7 +181,11 @@ const statsObserver = new IntersectionObserver((entries) => {
     rootMargin: '0px 0px -100px 0px'
 });
 
-// Appliquer à toutes les stats
 document.querySelectorAll('.stat').forEach(stat => {
+    const number = stat.querySelector('.stat-number');
+    // Si data-target est absent, on le fixe une seule fois depuis le texte initial
+    if (number && !number.dataset.target) {
+        number.dataset.target = parseInt(number.textContent, 10);
+    }
     statsObserver.observe(stat);
 });

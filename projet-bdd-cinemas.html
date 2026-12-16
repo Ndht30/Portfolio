@@ -4,13 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SAE Bases de Données – Réalisation</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/project-pages.css">
+    <link rel="icon" type="image/png" href="img/N.png">
+    <script src="script.js" defer></script>
 </head>
 <body>
-<div class="container" style="padding:40px 20px; max-width:1000px;">
-    <header class="header" style="margin-bottom:40px; border-bottom:3px solid var(--color-primary); padding-bottom:20px;">
-        <h1 style="font-size:2.1em; color:var(--color-primary);">SAE Bases de Données – Cinémas</h1>
-        <p style="color:var(--color-text-light); max-width:650px; margin-top:10px;">
+<div class="container project-container">
+    <header class="header project-header-main">
+        <h1 class="project-title">SAE Bases de Données – Cinémas</h1>
+        <p class="project-intro">
             Projet de conception et d’implémentation d’une base de données relationnelle pour la gestion de cinémas, films, séances et réservations.
         </p>
     </header>
@@ -20,13 +24,13 @@
             <h3>Détails du projet</h3>
             <div class="project-meta">
                 <div class="meta-item">
-                    <span class="meta-label">Contexte :</span><span>SAE Bases de Données / Développement</span>
+                    <span class="meta-label">Contexte : </span><span>SAE Bases de Données / Développement</span>
                 </div>
                 <div class="meta-item">
-                    <span class="meta-label">Durée :</span><span>6 à 8 semaines</span>
+                    <span class="meta-label">Durée : </span><span>6 à 8 semaines</span>
                 </div>
                 <div class="meta-item">
-                    <span class="meta-label">Format :</span><span>Équipe de 3–4 étudiants</span>
+                    <span class="meta-label">Format : </span><span>Équipe de 3–4 étudiants</span>
                 </div>
             </div>
         </div>
@@ -61,8 +65,8 @@
                         <li>Mise en place d’une interface PHP simple pour interroger la base.</li>
                     </ul>
 
-                    <div class="evidence-box">
-                        <strong>Exemples de requêtes :</strong>
+                    <div class="architecture-box">
+                        <p><strong>Exemples de requêtes :</strong></p>
                         <ul>
                             <li>Liste des films projetés dans un cinéma donné sur une période.</li>
                             <li>Calcul du taux de remplissage moyen des séances par cinéma.</li>
@@ -75,22 +79,25 @@
             <!-- Compétences -->
             <section class="project-section">
                 <h3 class="section-title">Compétences travaillées</h3>
-                <div class="section-content">
-                    <p><strong>Techniques :</strong></p>
-                    <div class="competency-list">
-                        <span class="competency-tag technical">Modélisation E/A</span>
-                        <span class="competency-tag technical">Normalisation (3FN)</span>
-                        <span class="competency-tag technical">SQL avancé</span>
-                        <span class="competency-tag technical">MySQL / PostgreSQL</span>
-                        <span class="competency-tag technical">Requêtes avec jointures</span>
-                        <span class="competency-tag technical">PHP et accès BD</span>
+                <div class="section-grid-two">
+                    <div class="highlight-block highlight-primary">
+                        <h4>Compétences techniques</h4>
+                        <ul>
+                            <li>Modélisation E/A</li>
+                            <li>Normalisation (3FN)</li>
+                            <li>SQL avancé</li>
+                            <li>MySQL / PostgreSQL</li>
+                            <li>Requêtes avec jointures</li>
+                            <li>PHP et accès BD</li>
+                        </ul>
                     </div>
-
-                    <p style="margin-top:18px;"><strong>Humaines :</strong></p>
-                    <div class="competency-list">
-                        <span class="competency-tag human">Travail en équipe</span>
-                        <span class="competency-tag human">Répartition des rôles</span>
-                        <span class="competency-tag human">Rigueur dans la gestion des données</span>
+                    <div class="highlight-block highlight-accent">
+                        <h4>Compétences humaines</h4>
+                        <ul>
+                            <li>Travail en équipe</li>
+                            <li>Répartition des rôles</li>
+                            <li>Rigueur dans la gestion des données</li>
+                        </ul>
                     </div>
                 </div>
             </section>
@@ -112,7 +119,7 @@
 
     <div class="nav-buttons">
         <a href="realisations.html" class="btn btn-secondary">Retour aux réalisations</a>
-        <a href="index.html" class="btn btn-primary">Retour à l’accueil</a>
+        <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
     </div>
 </div>
 </body>

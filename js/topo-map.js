@@ -255,9 +255,10 @@ export function createTopoMap(canvas, opts = {}){
   }
 
   /* caméra */
-  // La carte suit le défilement et se fige dès qu'il s'arrête (STOP secondes au plus).
+  // La carte suit le défilement avec un amorti (GLIDE, en secondes) qui efface les crans de la molette,
+  // puis freine et se fige, sans saut final.
   // Pendant un défilement rapide, le zoom est freiné : traverser la page ne fait pas plonger la caméra.
-  const STOP = 0.6, ZOOM = 0.6;
+  const GLIDE = 0.38, ZOOM = 0.6;
   const view = { mix: 0, t: 0 };
   let tCur = 0, mixCur = 0, moved = 0, paused = false, visible = true, last = performance.now();
   const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
@@ -271,6 +272,20 @@ export function createTopoMap(canvas, opts = {}){
     const tmp = (vel[key] + om * d) * dt;
     vel[key] = (vel[key] - om * tmp) * exp;
     return cur - d + (d + tmp) * exp;
+  }
+  // Fin de course : un freinage régulier (brake) remplace la longue traîne de l'amorti,
+  // la vitesse descend jusqu'à zéro et la carte s'arrête pour de bon.
+  const landing = { t: false, mix: false };
+  function approach(cur, target, key, max, brake, stopping, dt){
+    const d = target - cur, v = Math.sqrt(2 * brake * Math.abs(d));
+    if (!stopping) landing[key] = false;
+    else if (Math.abs(vel[key]) <= v) landing[key] = true;   // une fois le freinage commencé, on le garde
+    if (!landing[key]) return clamp01(follow(cur, target, key, GLIDE, max, dt));
+    if (Math.abs(d) <= Math.max(v * dt, 2e-5)){ vel[key] = 0; return target; }
+    // on n'accélère jamais d'un coup en entrant dans le freinage
+    const go = Math.min(v, Math.abs(vel[key]) + 0.25 * dt);
+    vel[key] = Math.sign(d) * go;
+    return cur + vel[key] * dt;
   }
   let first = true;
 
@@ -323,11 +338,10 @@ export function createTopoMap(canvas, opts = {}){
     if (reduce || first){ tCur = view.t; mixCur = view.mix; first = false; }
     else if (dt > 0){
       const idle = (now - moved) / 1000;
-      if (idle > STOP){ tCur = view.t; mixCur = view.mix; vel.t = vel.mix = 0; }
-      else {
-        tCur = clamp01(follow(tCur, view.t, 't', 0.22, 9, dt));
-        mixCur = clamp01(follow(mixCur, view.mix, 'mix', 0.22, idle > 0.1 ? 9 : ZOOM, dt));
-      }
+      const zoomMax = ZOOM + 2 * smooth((idle - 0.1) / 0.5);   // le frein se relâche en douceur
+      const stopping = idle > 0.25;   // plus long que l'écart entre deux crans de molette
+      tCur = approach(tCur, view.t, 't', 9, 0.2, stopping, dt);
+      mixCur = approach(mixCur, view.mix, 'mix', zoomMax, 0.5, stopping, dt);
     }
     const o = overview(w, h), c = trailCam(tCur, w, h), m = smooth(mixCur);
     camPos.lerpVectors(o.pos, c.pos, m); camLook.lerpVectors(o.look, c.look, m);

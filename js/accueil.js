@@ -2,7 +2,7 @@
 // Le tracé est le parcours « objectif officier » ; ses étapes sont celles de la frise.
 // Chaque bloc marqué data-step (et chaque étape de la frise, data-stop) dit où regarder.
 // ?v=… : même numéro ici et dans index.html, à changer à chaque modification (sinon le navigateur garde l'ancien fichier).
-import { createTopoMap, scrollProgress } from './topo-map.js?v=20261226c';
+import { createTopoMap, scrollProgress } from './topo-map.js?v=20261226h';
 
 const stops = [
   { key: 'declic',   t: 0.00, label: 'Le déclic',    sub: 'en 4e' },
@@ -52,14 +52,24 @@ function viewAt(){
   steps.forEach((el, i) => {
     const b = el.getBoundingClientRect(), v = views[i], before = views[i - 1], after = views[i + 1];
     if (v.mix === 0 && before?.mix === 1) keys.push([b.top + Math.min(700, b.height / 2), v]);  // sortie de la frise
-    else keys.push([b.top + b.height / 2, v]);
-    if (v.mix === 1 && after?.mix === 0) keys.push([b.bottom + 120, v]);                         // on reste au sommet
+    else keys.push([v.t === 1 && v.mix ? b.top : b.top + b.height / 2, v]);
+    if (v.mix === 1 && after?.mix === 0) keys.push([b.bottom + 260, v]);                         // on reste au sommet
   });
-  let i = 0;
-  while (i < keys.length - 1 && keys[i + 1][0] <= mid) i++;
-  const [ya, a] = keys[i], [yb, b] = keys[Math.min(keys.length - 1, i + 1)];
-  const f = yb > ya ? Math.min(1, Math.max(0, (mid - ya) / (yb - ya))) : 0;
-  return { mix: a.mix + (b.mix - a.mix) * f, t: a.t + (b.t - a.t) * f };
+  const at = y => {
+    let i = 0;
+    while (i < keys.length - 1 && keys[i + 1][0] <= y) i++;
+    const [ya, a] = keys[i], [yb, b] = keys[Math.min(keys.length - 1, i + 1)];
+    const f = yb > ya ? Math.min(1, Math.max(0, (y - ya) / (yb - ya))) : 0;
+    return [a.mix + (b.mix - a.mix) * f, a.t + (b.t - a.t) * f];
+  };
+  // Moyenne sur ±200 px de page : les blocs n'ont pas la même hauteur, sans cela la carte
+  // changerait brusquement de vitesse à chaque étape.
+  let mix = 0, t = 0, n = 0;
+  for (let k = -10; k <= 10; k++){
+    const g = 11 - Math.abs(k), [m, u] = at(mid + k * 20);
+    mix += g * m; t += g * u; n += g;
+  }
+  return { mix: mix / n, t: t / n };
 }
 
 function onScroll(){

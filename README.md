@@ -8,24 +8,19 @@ Site statique en HTML, CSS et JavaScript, sans framework ni étape de build.
 ## Structure
 
 ```
-index.html                    Accueil (à propos, compétences, projets phares, CV, contact)
-realisations.html             Liste des réalisations
-projet-*.html                 Pages de détail des projets
-script.js                     Défilement, animations, lightbox des captures, compteurs
-css/
-  base.css                    Variables, reset, typographie, boutons
-  layout.css                  Navigation, sections de l'accueil, pied de page
-  home.css                    Styles propres à l'accueil
-  project-pages.css           Pages projet (sections, carrousel, lightbox)
-  realisations-list.css       Page des réalisations
-img/                          Captures (WebP) et favicon
-docs/NATHAN_DUHAUT_CV.pdf     CV affiché et téléchargeable
+index.html                    Accueil (à propos, objectif, compétences AC/CE, projets, contact)
+projet-*.html                 Pages de détail des six projets
+css/site.css                  Styles de tout le site
+js/accueil.js                 Accueil : étapes du parcours et suivi de la lecture
+js/topo-map.js                Carte topographique 3D (three.js, chargé depuis un CDN)
+img/                          Captures, schémas et favicon
+docs/NATHAN_DUHAUT_CV.pdf     CV
 ```
 
 ## Ouvrir en local
 
-Ouvrir `index.html` dans un navigateur suffit. Pour que l'aperçu du CV et les chemins
-relatifs se comportent comme en ligne, servir le dossier avec un petit serveur :
+La carte utilise des modules JavaScript, que les navigateurs bloquent en `file://`.
+Il faut donc servir le dossier avec un petit serveur :
 
 ```bash
 python3 -m http.server 8000

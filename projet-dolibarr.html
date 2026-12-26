@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module Dolibarr de statistiques de ventes (BUT 3) — Nathan Duhaut</title>
+<meta name="description" content="Module Dolibarr développé en BUT 3 (R5.D.04, Développement pour progiciels) : top et pires ventes, ventes par catégorie, exports CSV et PDF. Contexte, méthode, preuves, AC et CE.">
+<link rel="icon" type="image/png" href="img/N.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">N. <span>Duhaut</span></a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html#apropos">À propos</a></li>
+      <li><a href="index.html#objectif">Objectif</a></li>
+      <li><a href="index.html#competences">Compétences</a></li>
+      <li><a href="index.html#projets" aria-current="page">Projets</a></li>
+      <li><a href="index.html#hors-ecran">Hors écran</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="actions">
+    <a class="btn sign-btn" href="docs/NATHAN_DUHAUT_CV.pdf" download>CV</a>
+  </div>
+</header>
+
+<div class="page">
+  <main id="contenu">
+    <nav class="crumbs" aria-label="Fil d'Ariane">
+      <ol><li><a href="index.html">Accueil</a></li><li><a href="index.html#projets">Projets</a></li><li aria-current="page">Module Dolibarr</li></ol>
+    </nav>
+    <header class="p-head">
+      <div class="kicker">BUT 3 · R5.D.04 Développement pour progiciels · Décembre 2026</div>
+      <h1>Module Dolibarr</h1>
+      <p class="lead">Ajouter une fonction métier à un progiciel existant&nbsp;: un module de statistiques de ventes pour le PGI Dolibarr, avec ses exports CSV et PDF.</p>
+    </header>
+<section id="contexte" aria-labelledby="t-contexte">
+      <div class="sec-title"><div class="km">Km<b>1</b></div><h2 id="t-contexte">Contexte et contraintes</h2></div>
+      <p>Dolibarr est un PGI libre utilisé par des petites entreprises et des associations. Le TP demandait de lui ajouter un module, <code>mystats</code>, qui affiche les meilleures et les pires ventes de produits et de services, puis de les exporter.</p>
+      <ul class="list">
+        <li><b>Un progiciel existant</b>&nbsp;: on ne modifie pas le cœur de Dolibarr, on ajoute un module dans le dossier <code>custom</code>, avec ses conventions (descripteur, droits, menus, pages).</li>
+        <li><b>Les classes métier de Dolibarr</b>&nbsp;: manipuler de vrais objets <code>Facture</code> et <code>Product</code>, pas seulement des lignes SQL.</li>
+        <li><b>Des données à préparer</b>&nbsp;: la base de démonstration ne contenait qu'une facture. J'ai créé une entreprise fictive, «&nbsp;Cévennes Cycles&nbsp;» (le vélo n'est jamais loin), avec six factures aux quantités choisies pour que le classement soit vérifiable.</li>
+      </ul>
+    </section>
+
+    <section id="methodes" aria-labelledby="t-methodes">
+      <div class="sec-title"><div class="km">Km<b>2</b></div><h2 id="t-methodes">Méthode</h2></div>
+      <p>J'ai avancé partie par partie, et pour chacune j'ai noté dans le compte rendu ce qui était demandé, ma démarche, les captures, les problèmes rencontrés et leur solution.</p>
+      <ol class="list" style="padding-left:22px">
+        <li>Activer le ModuleBuilder et générer le squelette du module, puis lire chaque fichier généré pour comprendre son rôle.</li>
+        <li><b>Calculer les résultats attendus à la main avant de coder</b>&nbsp;: par exemple 20 chambres à air, 10 casques, 6 révisions vendus. Chaque tableau du module devait retrouver ces nombres.</li>
+        <li>Développer dans la structure imposée par Dolibarr&nbsp;: <em>LOAD</em> (environnement), <em>ACTION</em> (traitements), <em>VIEW</em> (affichage).</li>
+        <li>Vérifier les données avec un <code>var_dump</code> avant de les afficher, puis vérifier les exports en analysant les en-têtes HTTP et le contenu des fichiers.</li>
+      </ol>
+    </section>
+
+    <section id="resultats" aria-labelledby="t-resultats">
+      <div class="sec-title"><div class="km">Km<b>3</b></div><h2 id="t-resultats">Résultats et preuves</h2></div>
+      <div class="figs two">
+        <figure class="proof" id="fig-module">
+          <a href="img/dolibarr-module-active.jpg" target="_blank" rel="noopener"><img src="img/dolibarr-module-active.jpg" alt="Page Modules/Applications de Dolibarr : la carte du module Mystats est activée et le menu Mystats apparaît dans la barre du haut." width="800" height="750" loading="lazy"></a>
+          <figcaption><b>Le module activé</b>À l'activation, Dolibarr exécute la méthode <code>init()</code> du descripteur&nbsp;: le module, ses droits et son menu sont enregistrés.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-ventes">
+          <a href="img/dolibarr-ventes.jpg" target="_blank" rel="noopener"><img src="img/dolibarr-ventes.jpg" alt="Page Mystats : tableaux Ventes par produit, Meilleures ventes (top 5) et Pires ventes (5 dernières) ; la chambre à air est en tête avec 20 ventes, le remplacement de pneu en dernier avec 0." width="588" height="802" loading="lazy"></a>
+          <figcaption><b>Top 5 et pires ventes</b>Les quantités affichées (20, 10, 6, 4, 1, 0) sont exactement celles calculées à la main. Le remplacement de pneu, jamais vendu, apparaît bien avec 0.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-categories">
+          <a href="img/dolibarr-categories.jpg" target="_blank" rel="noopener"><img src="img/dolibarr-categories.jpg" alt="Tableaux des ventes par catégorie de produits, avec le top et les pires catégories." width="800" height="1090" loading="lazy"></a>
+          <figcaption><b>Les ventes par catégorie</b>Un produit peut appartenir à plusieurs catégories&nbsp;: ses ventes comptent dans chacune.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-pdf">
+          <a href="img/dolibarr-pdf.jpg" target="_blank" rel="noopener"><img src="img/dolibarr-pdf.jpg" alt="PDF Statistiques de ventes, page 1 sur 2 : liste des factures, ventes par produit, meilleures et pires ventes, avec en-têtes grisés." width="800" height="746" loading="lazy"></a>
+          <figcaption><b>L'export PDF (bonus)</b>Deux pages A4 générées avec TCPDF&nbsp;: mêmes valeurs que la page web.</figcaption>
+        </figure>
+      </div>
+      <figure class="proof" id="fig-csv" style="margin-top:22px">
+        <a href="img/dolibarr-csv.jpg" target="_blank" rel="noopener"><img src="img/dolibarr-csv.jpg" alt="Fichier mystats_factures.csv ouvert dans LibreOffice Calc : deux colonnes, la référence et le nombre de produits des six factures." width="1400" height="320" loading="lazy"></a>
+        <figcaption><b>L'export CSV ouvert dans un tableur</b>Deux colonnes propres, sans HTML parasite&nbsp;: l'export est traité avant tout affichage et se termine par <code>exit</code>.</figcaption>
+      </figure>
+    </section>
+
+    <section id="contribution" aria-labelledby="t-contribution">
+      <div class="sec-title"><div class="km">Km<b>4</b></div><h2 id="t-contribution">Ma contribution et mes décisions</h2></div>
+      <ul class="list">
+        <li><b>Compter les quantités, pas les lignes.</b> Une ligne «&nbsp;VTT × 2&nbsp;» compte pour deux produits. La facture FA2611-0002 le montre&nbsp;: 2 lignes, mais 8 produits.</li>
+        <li><b>Une seule fonction d'affichage</b>, <code>afficherTableauVentes()</code>, appelée trois fois (tous les produits, top 5, 5 pires) au lieu de trois copies du même HTML.</li>
+        <li><b>L'export CSV calcule sur les tableaux déjà en mémoire</b>&nbsp;: pas de seconde requête, donc un fichier toujours cohérent avec l'écran. Le paramètre <code>table</code> est comparé à une liste fixe de valeurs.</li>
+        <li><b>TCPDF était déjà fourni par Dolibarr</b>&nbsp;: rien à installer.</li>
+        <li><b>Un regard critique sur mon code.</b> Le calcul est dupliqué entre la page et l'export PDF. Dans un vrai projet, je le placerais dans un fichier commun (<code>lib/mystats_stats.lib.php</code>) pour n'avoir qu'une logique à maintenir.</li>
+      </ul>
+    </section>
+
+    <section id="competences" aria-labelledby="t-competences">
+      <div class="sec-title"><div class="km">Km<b>5</b></div><h2 id="t-competences">AC et CE travaillés</h2></div>
+
+      <p class="comp-head">Compétence 1 · Réaliser · Adapter des applications</p>
+      <article class="ac" id="ac31-02">
+        <h3><span class="code">AC31.02</span> Faire évoluer une application existante</h3>
+        <p class="link">J'ai fait évoluer Dolibarr par un module (AC31.02) <b>en respectant les besoins décrits par le client</b> (CE1.01), ici l'énoncé, et <b>en veillant à la qualité du code et à sa documentation</b> (CE1.04).</p>
+        <p>Je n'ai pas touché au cœur du progiciel&nbsp;: tout vit dans <code>custom/mystats</code>, en suivant la structure LOAD / ACTION / VIEW et les classes CSS de Dolibarr pour que les tableaux ressemblent au reste de l'application. Chaque besoin de l'énoncé a une capture qui le prouve, et chaque problème rencontré est documenté avec sa solution (droits du dossier <code>custom</code>, requête exécutée deux fois, bouton d'export manquant).</p>
+        <figure class="code">
+<pre tabindex="0"><code><span class="c">// Zone « Actions » : quantités vendues par produit, en partant des factures déjà chargées.</span>
+foreach ($factures as $f) {
+    foreach ($f-&gt;lines as $line) {
+        <span class="c">// une ligne rattachée à un produit : on cumule sa QUANTITÉ, pas le nombre de lignes</span>
+        if (!empty($line-&gt;fk_product) &amp;&amp; isset($ventes[$line-&gt;fk_product])) {
+            $ventes[$line-&gt;fk_product] += (float) $line-&gt;qty;
+        }
+    }
+}
+arsort($ventes);                              <span class="c">// tri décroissant, les clés (id produit) sont conservées</span>
+$top5 = array_slice($ventes, 0, 5, true);     <span class="c">// true : garder le lien produit → quantité</span>
+$pires = $ventes;
+asort($pires);                                <span class="c">// tri croissant sur une copie</span>
+$pires5 = array_slice($pires, 0, 5, true);
+$jamaisVendus = array_filter($ventes, function ($q) {
+    return $q == 0;                           <span class="c">// option du sujet : les produits jamais vendus</span>
+});</code></pre>
+          <figcaption><b>Mon code&nbsp;: le calcul du top 5 et des 5 pires ventes</b>Les produits sont initialisés à 0 avant la boucle&nbsp;: un produit jamais vendu reste dans le classement au lieu de disparaître.</figcaption>
+        </figure>
+        <div class="meta"><span>Traces&nbsp;: <a href="#fig-module">module activé</a>, <a href="#fig-ventes">tableaux de ventes</a>, le code ci-dessus</span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac31-01">
+        <h3><span class="code">AC31.01</span> Choisir et implémenter les architectures adaptées</h3>
+        <p class="link">Pour les exports, j'ai choisi où placer chaque traitement (AC31.01) <b>en choisissant les ressources techniques appropriées</b> (CE1.06).</p>
+        <p>Un téléchargement ne doit contenir que le fichier. L'export CSV est donc traité dans la zone «&nbsp;Actions&nbsp;», qui s'exécute avant que Dolibarr n'affiche son menu, et il se termine par <code>exit</code>. L'export PDF, lui, est une page à part (<code>export_pdf.php</code>) qui ne produit aucun HTML. Pour le PDF, j'ai utilisé TCPDF, déjà embarqué dans Dolibarr, et sa fonction <code>pdf_getInstance()</code>, qui fournit un document déjà configuré.</p>
+        <div class="meta"><span>Traces&nbsp;: <a href="#fig-csv">CSV propre</a>, <a href="#fig-pdf">PDF</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+
+      <p class="comp-head">Compétence 5 · Conduire · Projet système d'information</p>
+      <article class="ac" id="ac35-03">
+        <h3><span class="code">AC35.03</span> Savoir adapter un système d'information</h3>
+        <p class="link">Adapter un PGI aux besoins d'une organisation plutôt que d'en développer un nouveau (AC35.03), <b>en adoptant une démarche proactive, créative et critique</b> (CE5.04).</p>
+        <p>Une entreprise qui utilise Dolibarr veut savoir ce qui se vend. Le module ajoute cette information au système existant, au même endroit que ses factures, sans nouvel outil à apprendre. J'ai été proactif sur les données (une entreprise de démonstration crédible, des quantités choisies pour tester les cas limites, dont un produit jamais vendu) et critique sur le résultat (la duplication du calcul que je corrigerais).</p>
+        <div class="meta"><span>Traces&nbsp;: <a href="#contexte">données préparées</a>, <a href="#contribution">regard critique</a></span><span>Niveau estimé&nbsp;: Application</span></div>
+      </article>
+
+      <p class="comp-head">Niveau 2 réinvesti · Gérer</p>
+      <article class="ac" id="ac24-03">
+        <h3><span class="code">AC24.03</span> Organiser la restitution de données à travers la programmation et la visualisation</h3>
+        <p class="link">J'ai restitué les ventes sous trois formes, écran, CSV et PDF (AC24.03), <b>en assurant la cohérence et la qualité</b> (CE4.05).</p>
+        <p>La même donnée sort à trois endroits&nbsp;: elle doit être identique partout. J'ai vérifié chaque export contre les totaux calculés à la main&nbsp;: factures 5, 8, 12, 6, 4, 6&nbsp;; produits 20, 10, 6, 4, 1, 0. Pour le CSV, j'ai contrôlé les en-têtes HTTP (<code>text/csv</code>, téléchargement, BOM pour les accents)&nbsp;; pour le PDF, le type <code>application/pdf</code> et le contenu des deux pages.</p>
+        <div class="meta"><span>Traces&nbsp;: <a href="#fig-ventes">écran</a>, <a href="#fig-csv">CSV</a>, <a href="#fig-pdf">PDF</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+    </section>
+    <nav class="next" aria-label="Autres projets">
+      <a class="btn" href="projet-pochette.html">← Pochette</a>
+      <a class="btn" href="index.html#competences">Tableau des compétences</a>
+      <a class="btn sign-btn" href="projet-l3-mts.html">L3 MTS →</a>
+    </nav>
+  </main>
+
+  <aside class="fiche" aria-label="Fiche du projet">
+    <div class="box">
+      <h2>Fiche du projet</h2>
+      <dl>
+        <dt>Cadre</dt><dd>TP de la ressource R5.D.04, Développement pour progiciels</dd>
+        <dt>Date</dt><dd>Décembre 2026</dd>
+        <dt>Format</dt><dd>TP individuel</dd>
+        <dt>Environnement</dt><dd>Dolibarr 24.0.4, Ubuntu, Apache, PHP 8.5, MySQL 8.4</dd>
+        <dt>Outils</dt><dd>ModuleBuilder, PhpStorm, TCPDF, LibreOffice Calc</dd>
+      </dl>
+    </div>
+    <nav class="box" aria-label="Sur cette page">
+      <h2>Sur cette page</h2>
+      <ol>
+        <li><a href="#contexte">Contexte et contraintes</a></li>
+        <li><a href="#methodes">Méthode</a></li>
+        <li><a href="#resultats">Résultats et preuves</a></li>
+        <li><a href="#contribution">Ma contribution et mes décisions</a></li>
+        <li><a href="#competences">AC et CE travaillés</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <footer class="page-foot">© 2026 Nathan Duhaut · Étudiant en BUT Informatique à l'IUT Montpellier-Sète · Intitulés des AC et CE&nbsp;: programme national du BUT Informatique, parcours D (IAMSI)</footer>
+</div>
+</body>
+</html>

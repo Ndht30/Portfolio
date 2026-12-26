@@ -1,237 +1,146 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jeu Pokémon TCG – Réalisation</title>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/project-pages.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon TCG, interface JavaFX (SAÉ S2.01, BUT 1) — Nathan Duhaut</title>
+<meta name="description" content="Pokémon TCG, SAÉ S2.01 de BUT 1 : l'interface graphique JavaFX d'un jeu de cartes autour d'un moteur fourni et non modifiable. Contexte, architecture, contribution, AC et CE.">
+<link rel="icon" type="image/png" href="img/N.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<div class="container project-container">
-    <header class="header project-header-main">
-        <h1 class="project-title">Pokémon TCG – Interface Graphique JavaFX</h1>
-        <p class="project-intro">
-            Projet académique réalisé au 2ème semestre de 1ère année de BUT Informatique (SAE S2.01 Phase 2).
-            Il s’agit de concevoir et développer une interface graphique complète en JavaFX pour un jeu de cartes à collectionner inspiré de Pokémon TCG, en appliquant les principes de conception orientée objet et les patrons de conception.
-        </p>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">N. <span>Duhaut</span></a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html#apropos">À propos</a></li>
+      <li><a href="index.html#objectif">Objectif</a></li>
+      <li><a href="index.html#competences">Compétences</a></li>
+      <li><a href="index.html#projets" aria-current="page">Projets</a></li>
+      <li><a href="index.html#hors-ecran">Hors écran</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="actions">
+    <a class="btn sign-btn" href="docs/NATHAN_DUHAUT_CV.pdf" download>CV</a>
+  </div>
+</header>
+
+<div class="page">
+  <main id="contenu">
+    <nav class="crumbs" aria-label="Fil d'Ariane">
+      <ol><li><a href="index.html">Accueil</a></li><li><a href="index.html#projets">Projets</a></li><li aria-current="page">Pokémon TCG</li></ol>
+    </nav>
+    <header class="p-head">
+      <div class="kicker">BUT 1 · SAÉ S2.01 · Mai-juin 2025</div>
+      <h1>Pokémon TCG</h1>
+      <p class="lead">Transformer un moteur de jeu de cartes, fourni et non modifiable, en une application graphique qu'un joueur qui découvre le jeu peut prendre en main.</p>
     </header>
+<section id="contexte" aria-labelledby="t-contexte">
+      <div class="sec-title"><div class="km">Km<b>1</b></div><h2 id="t-contexte">Contexte et contraintes</h2></div>
+      <p>La logique du jeu (règles, tours, cartes) nous était fournie comme un bloc que nous n'avions pas le droit de modifier. Il fallait construire autour une interface indépendante de cette logique, bien organiser le code et gérer toutes les interactions entre le joueur et le jeu&nbsp;: clics, choix de cartes, affichage des informations.</p>
+      <ul class="list">
+        <li><b>Un moteur en lecture seule</b>&nbsp;: on ne le contourne pas, on dialogue avec lui par ses interfaces.</li>
+        <li><b>Un affichage toujours juste</b>&nbsp;: points de vie, cartes jouées, actions possibles doivent se mettre à jour sans délai.</li>
+        <li><b>Trois semaines</b> et une soutenance orale.</li>
+      </ul>
+    </section>
 
-    <article class="project-card">
-        <div class="project-header">
-            <h3>Détails du projet</h3>
-            <div class="project-meta">
-                <div class="meta-item">
-                    <span class="meta-label">Contexte : </span><span>SAE S2.01 Phase 2 – BUT1 Informatique</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Période : </span><span>21 mai – 13 juin 2025</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Format : </span><span>Travail en équipe (2–3 personnes)</span>
-                </div>
-            </div>
-        </div>
+    <section id="methodes" aria-labelledby="t-methodes">
+      <div class="sec-title"><div class="km">Km<b>2</b></div><h2 id="t-methodes">Architecture et méthode</h2></div>
+      <div class="table-wrap"><table class="data">
+        <caption class="sr-only">Les trois couches de l'application</caption>
+        <thead><tr><th scope="col">Couche</th><th scope="col">Rôle</th><th scope="col">Particularité</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">mécanique</th><td>Les règles du jeu et la gestion des parties</td><td>Fournie, non modifiable</td></tr>
+          <tr><th scope="row">interfaces</th><td>Les contrats pour communiquer avec la mécanique</td><td>Patron Façade</td></tr>
+          <tr><th scope="row">vues</th><td>Les écrans, contrôleurs et fichiers FXML</td><td>Ce que nous devions développer</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px">L'interface suit le modèle MVC avec FXML&nbsp;: les vues observent l'état du jeu par des <em>bindings</em> et des <em>listeners</em> JavaFX, plutôt que de le relire à chaque action. Le code était versionné sur GitLab.</p>
+    </section>
 
-        <div class="project-body">
-            <!-- Le Projet -->
-            <section class="project-section">
-                <h3 class="section-title"> Le Projet</h3>
-                <div class="section-grid-two">
-                    <div class="section-content">
-                        <p>
-                            Ce projet consiste à transformer un moteur de jeu déjà existant (la mécanique du jeu) en une application graphique agréable à utiliser.
-                            L’objectif est de proposer une interface claire, fluide et compréhensible pour un joueur qui découvre le jeu.
-                        </p>
-                        <p class="paragraph-muted">
-                            La logique du jeu nous est fournie comme un « bloc » que nous n’avons pas le droit de modifier.
-                            Le travail demandé est donc de créer une interface indépendante de cette logique, de bien organiser le code et de gérer toutes les interactions entre l’utilisateur et le jeu (clics, choix de cartes, affichage des informations).
-                        </p>
-                    </div>
-                    <div class="carousel" role="region" aria-roledescription="carousel">
-                        <div class="carousel-track">
-                            <div class="carousel-slide" aria-roledescription="slide">
-                                <img src="img/ptcg1.webp" alt="Pokemon TCG - Capture 1">
-                            </div>
-                            <div class="carousel-slide" aria-roledescription="slide">
-                                <img src="img/ptcg2.webp" alt="Pokemon TCG - Capture 2">
-                            </div>
-                        </div>
+    <section id="resultats" aria-labelledby="t-resultats">
+      <div class="sec-title"><div class="km">Km<b>3</b></div><h2 id="t-resultats">Résultats et preuves</h2></div>
+      <div class="figs">
+        <figure class="proof" id="fig-partie">
+          <a href="img/ptcg1.jpg" target="_blank" rel="noopener"><img src="img/ptcg1.jpg" alt="Partie en cours : le plateau de l'adversaire en haut, celui du joueur en bas, les points de vie sous chaque Pokémon, le message « Choisissez une action ou passez » au centre, les boutons Retraite et Passer." width="1400" height="842" loading="lazy"></a>
+          <figcaption><b>Une partie en cours</b>Le message central dit au joueur ce qu'il peut faire&nbsp;; les points de vie, la pioche, la défausse et les récompenses se mettent à jour à chaque action, grâce aux liaisons avec l'état du jeu.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-choix">
+          <a href="img/ptcg2.jpg" target="_blank" rel="noopener"><img src="img/ptcg2.jpg" alt="Début de partie : le message « Choisissez jusqu'à 2 pokémons de base » et une rangée de boutons portant le nom des Pokémon de la main (Salamèche, Canarticho, Nidoran, Ponyta…)." width="1400" height="842" loading="lazy"></a>
+          <figcaption><b>Un choix guidé</b>Quand le moteur attend un choix, l'interface le dit en clair et propose les options sous forme de boutons nommés.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-                        <button class="carousel-btn prev" aria-label="Image précédente">&lt;</button>
-                        <button class="carousel-btn next" aria-label="Image suivante">&gt;</button>
-                    </div>
-                </div>
-            </section>
+    <section id="contribution" aria-labelledby="t-contribution">
+      <div class="sec-title"><div class="km">Km<b>4</b></div><h2 id="t-contribution">Ma contribution</h2></div>
+      <div class="role">
+        <div><h3>VueDuJeu et VuePokemon</h3><p>L'écran principal, qui rassemble les zones de jeu, et la vue d'un Pokémon (points de vie, attaques, capacités).</p></div>
+        <div><h3>Liaisons avec le modèle</h3><p>Les bindings et listeners qui mettent l'affichage à jour en temps réel quand l'état du jeu change.</p></div>
+        <div><h3>Lisibilité</h3><p>L'organisation des zones de jeu, la cohérence des couleurs et la mise en forme CSS.</p></div>
+      </div>
+    </section>
 
-            <!-- Architecture -->
-            <section class="project-section">
-                <h3 class="section-title"> Architecture</h3>
-                <div class="section-content">
-                    <p class="paragraph-spaced">
-                        L’application est organisée en trois couches bien séparées, ce qui facilite la lisibilité, la maintenance et l’évolution du projet.
-                    </p>
+    <section id="competences" aria-labelledby="t-competences">
+      <div class="sec-title"><div class="km">Km<b>5</b></div><h2 id="t-competences">AC et CE travaillés</h2></div>
+      <p>Un projet de première année&nbsp;: ses AC sont de niveau 1. Il montre le point de départ de ma progression en développement.</p>
+      <article class="ac" id="ac11-04">
+        <h3><span class="code">AC11.04</span> Développer des interfaces utilisateurs</h3>
+        <p class="link">J'ai développé l'interface du jeu (AC11.04) <b>en respectant les besoins décrits par le client</b> (CE1.01)&nbsp;: une interface claire pour un joueur qui découvre le jeu.</p>
+        <p>Le besoin était la compréhension&nbsp;: à chaque instant, le joueur doit savoir ce qu'il peut faire. D'où le message central qui annonce l'action attendue et les boutons nommés pour chaque choix.</p>
+        <div class="meta"><span>Traces&nbsp;: <a href="#fig-partie">partie en cours</a>, <a href="#fig-choix">choix guidé</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac11-01">
+        <h3><span class="code">AC11.01</span> Implémenter des conceptions simples</h3>
+        <p class="link">J'ai implémenté une conception en couches (AC11.01) <b>en veillant à la qualité du code et à sa documentation</b> (CE1.04).</p>
+        <p>Respecter la séparation entre la mécanique, les interfaces (Façade) et les vues m'a obligé à ne jamais mettre de règle du jeu dans l'interface.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#methodes">les trois couches</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac16-04">
+        <h3><span class="code">AC16.04</span> Acquérir les compétences interpersonnelles pour travailler en équipe</h3>
+        <p class="link">Se répartir les vues et s'entraider (AC16.04) <b>en développant une communication efficace et collaborative</b> (CE6.04).</p>
+        <p>Nous nous sommes réparti les vues, nous nous sommes aidés sur les problèmes techniques et nous avons coordonné les livrables jusqu'à la soutenance, en expliquant nos choix techniques à des personnes non spécialistes.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#contribution">ma part des vues</a></span><span>Niveau estimé&nbsp;: Application</span></div>
+      </article>
+    </section>
+    <nav class="next" aria-label="Autres projets">
+      <a class="btn" href="projet-ctf.html">← CTF Snow Bear</a>
+      <a class="btn" href="index.html#competences">Tableau des compétences</a>
+      <a class="btn sign-btn" href="index.html#projets">Tous les projets</a>
+    </nav>
+  </main>
 
-                    <div class="architecture-box">
-                        <table class="architecture-table">
-                            <tr>
-                                <td>Couche</td>
-                                <td>Rôle</td>
-                                <td>Particularité</td>
-                            </tr>
-                            <tr>
-                                <td><code>mécanique</code></td>
-                                <td>Contient toutes les règles du jeu et la gestion des parties.</td>
-                                <td><span class="badge badge-accent">Non modifiable (read-only)</span></td>
-                            </tr>
-                            <tr>
-                                <td><code>interfaces</code></td>
-                                <td>Fournit des contrats (interfaces) pour communiquer avec la mécanique de jeu.</td>
-                                <td><span class="badge badge-success">Patron Façade</span></td>
-                            </tr>
-                            <tr>
-                                <td><code>vues</code></td>
-                                <td>Regroupe les écrans, les contrôleurs et les fichiers FXML visibles par l’utilisateur.</td>
-                                <td><span class="badge badge-info">Interface à développer</span></td>
-                            </tr>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Composants IHM -->
-            <section class="project-section">
-                <h3 class="section-title">🖥️ Composants de l’interface</h3>
-                <div class="ihm-grid">
-                    <div class="ihm-card ihm-card-main">
-                        <h4>VueDuJeu</h4>
-                        <p>Écran principal qui rassemble l’ensemble des zones de jeu (joueur, adversaire, pioche, zone de combat).</p>
-                    </div>
-                    <div class="ihm-card ihm-card-accent">
-                        <h4>VueJoueurActif</h4>
-                        <p>Affiche la main du joueur, son deck et son banc de Pokémon de façon lisible et structurée.</p>
-                    </div>
-                    <div class="ihm-card ihm-card-success">
-                        <h4>VuePokemon</h4>
-                        <p>Présente les points de vie, les attaques et les capacités d’un Pokémon de manière visuelle.</p>
-                    </div>
-                    <div class="ihm-card ihm-card-alt">
-                        <h4>VueAdversaire</h4>
-                        <p>Montre les informations utiles sur l’adversaire tout en gardant certaines données cachées pour préserver le jeu.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Compétences mobilisées -->
-            <section class="project-section">
-                <h3 class="section-title">⚡ Compétences mobilisées</h3>
-                <div class="section-grid-two">
-                    <div class="highlight-block highlight-primary">
-                        <h4>Compétences techniques (savoir-faire)</h4>
-                        <ul>
-                            <li>Concevoir et développer une interface graphique en JavaFX en respectant une architecture modulaire.</li>
-                            <li>Appliquer le patron de conception Façade pour séparer la logique métier de l’interface utilisateur.</li>
-                            <li>Mettre en œuvre le modèle MVC avec FXML, gérer les événements et les bindings pour synchroniser l’affichage avec l’état du jeu.</li>
-                            <li>Utiliser Git et GitLab pour versionner le code et travailler à plusieurs sur le même projet.</li>
-                        </ul>
-                    </div>
-                    <div class="highlight-block highlight-accent">
-                        <h4>Technologies utilisées</h4>
-                        <ul>
-                            <li>Java 11+ et JavaFX pour le développement de l’interface.</li>
-                            <li>FXML et CSS pour structurer et styliser les écrans.</li>
-                            <li>Git & GitLab pour la gestion de versions et la collaboration.</li>
-                            <li>Outils IHM pour la composition et l’agencement des éléments visuels.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Ma contribution détaillée -->
-            <section class="project-section">
-                <h3 class="section-title">👨‍💻 Ma contribution</h3>
-                <div class="section-content">
-                    <div class="contrib-box">
-                        <div class="contrib-item">
-                            <p class="contrib-title">Ce que j’ai réalisé</p>
-                            <p class="contrib-text">
-                                Développement de la VueDuJeu et de la VuePokemon, mise en place des bindings entre l’état du jeu et les éléments graphiques,
-                                gestion des mises à jour en temps réel (points de vie, cartes jouées, actions du joueur).
-                            </p>
-                        </div>
-                        <div class="contrib-item">
-                            <p class="contrib-title">Ce que j’ai mis en œuvre</p>
-                            <p class="contrib-text">
-                                Conception de l’architecture de l’interface en lien avec les interfaces fournies, gestion des références aux objets du modèle,
-                                création et paramétrage des listeners pour réagir aux changements d’état du jeu.
-                            </p>
-                        </div>
-                        <div class="contrib-item">
-                            <p class="contrib-title">UX / UI</p>
-                            <p class="contrib-text">
-                                Travail sur la lisibilité de l’interface (organisation des zones de jeu, cohérence des couleurs),
-                                stylisation CSS et adaptation de l’affichage pour différents formats d’écran afin d’améliorer le confort d’utilisation.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Savoir-être et travail en équipe -->
-            <section class="project-section">
-                <h3 class="section-title">🤝 Savoir-être développés</h3>
-                <div class="section-content">
-                    <ul>
-                        <li>Travail en équipe : répartition des tâches, entraide sur les problèmes techniques et coordination des livrables.</li>
-                        <li>Communication : explication de choix techniques à des personnes non spécialistes et prise en compte des retours du groupe.</li>
-                        <li>Organisation : gestion du planning sur plusieurs semaines, respect des délais et préparation de la soutenance orale.</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- Acquis et missions -->
-            <section class="project-section">
-                <h3 class="section-title"> Acquis et missions</h3>
-                <div class="section-content">
-                    <p>
-                        <strong>Acquis principaux :</strong> savoir concevoir une application avec interface graphique à partir d’un moteur existant,
-                        structurer le code en couches, et mettre en place une interface réactive et robuste.
-                    </p>
-                    <p>
-                        <strong>Missions réalisées :</strong> analyse du besoin, conception de l’interface, développement des vues et contrôleurs, intégration avec la logique du jeu,
-                        tests fonctionnels, préparation et présentation de la soutenance de projet.
-                    </p>
-                </div>
-            </section>
-
-            <!-- Résumé -->
-            <section class="project-section">
-                <h3 class="section-title"> Résumé</h3>
-                <div class="section-content">
-                    <p>
-                        Ce projet a été un moment clé de ma formation, car il m’a permis de passer d’un simple moteur de jeu à une application complète, utilisable par un joueur.
-                        Il m’a aidé à consolider mes compétences en développement d’interface graphique, en architecture logicielle et en travail en équipe.
-                    </p>
-                </div>
-            </section>
-        </div>
-    </article>
-
-    <div class="nav-buttons">
-        <a href="realisations.html" class="btn btn-secondary">Retour aux réalisations</a>
-        <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
+  <aside class="fiche" aria-label="Fiche du projet">
+    <div class="box">
+      <h2>Fiche du projet</h2>
+      <dl>
+        <dt>Cadre</dt><dd>SAÉ S2.01, phase 2 (BUT 1)</dd>
+        <dt>Période</dt><dd>21 mai – 13 juin 2025</dd>
+        <dt>Équipe</dt><dd>Binôme ou trinôme</dd>
+        <dt>Mon rôle</dt><dd>Vues du jeu et des Pokémon, liaisons avec l'état du jeu, mise en forme</dd>
+        <dt>Outils</dt><dd>Java, JavaFX, FXML, CSS, Git et GitLab</dd>
+      </dl>
     </div>
-</div>
-<div class="lightbox" id="img-lightbox">
-    <div class="lightbox-backdrop"></div>
-    <div class="lightbox-content">
-        <button class="lightbox-btn lightbox-prev" aria-label="Image précédente">‹</button>
-        <img id="lightbox-img" src="" alt="Aperçu de l'image">
-        <button class="lightbox-btn lightbox-next" aria-label="Image suivante">›</button>
-    </div>
-</div>
+    <nav class="box" aria-label="Sur cette page">
+      <h2>Sur cette page</h2>
+      <ol>
+        <li><a href="#contexte">Contexte et contraintes</a></li>
+        <li><a href="#methodes">Architecture et méthode</a></li>
+        <li><a href="#resultats">Résultats et preuves</a></li>
+        <li><a href="#contribution">Ma contribution</a></li>
+        <li><a href="#competences">AC et CE travaillés</a></li>
+      </ol>
+    </nav>
+  </aside>
 
+  <footer class="page-foot">© 2026 Nathan Duhaut · Étudiant en BUT Informatique à l'IUT Montpellier-Sète · Intitulés des AC et CE&nbsp;: programme national du BUT Informatique, parcours D (IAMSI)</footer>
+</div>
 </body>
 </html>

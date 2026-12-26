@@ -1,257 +1,278 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nathan Duhaut - Portfolio Développeur</title>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/project-pages.css">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="icon" type="image/png" href="img/N.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Duhaut — Portfolio, BUT Informatique et objectif officier de gendarmerie</title>
+<meta name="description" content="Portfolio de Nathan Duhaut, étudiant en 3e année de BUT Informatique (parcours IAMSI) à l'IUT Montpellier-Sète et en L3 MTS à l'IAE Montpellier : projet d'officier de gendarmerie, compétences du référentiel (AC et CE), projets et traces.">
+<link rel="icon" type="image/png" href="img/N.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
-<!-- Navigation -->
-<nav>
-    <div class="container nav-inner">
-        <a href="#" class="logo">Nathan DUHAUT</a>
-        <ul>
-            <li><a href="#about">À propos</a></li>
-            <li><a href="#skills">Compétences</a></li>
-            <li><a href="#projects">Projets</a></li>
-            <li><a href="realisations.html">Réalisations</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">N. <span>Duhaut</span></a>
+  <nav aria-label="Sections de la page">
+    <ul>
+      <li><a href="#apropos">À propos<small>km 0</small></a></li>
+      <li><a href="#objectif">Objectif<small>km 5</small></a></li>
+      <li><a href="#competences">Compétences<small>km 10</small></a></li>
+      <li><a href="#projets">Projets<small>km 15</small></a></li>
+      <li><a href="#hors-ecran">Hors écran<small>km 20</small></a></li>
+      <li><a href="#contact">Contact<small>km 25</small></a></li>
+    </ul>
+  </nav>
+  <div class="actions">
+    <a class="btn sign-btn" href="docs/NATHAN_DUHAUT_CV.pdf" download>CV</a>
+  </div>
+</header>
+
+<div class="split">
+  <main class="col" id="contenu">
+
+    <!-- ===================== OUVERTURE ===================== -->
+    <section data-step class="intro" aria-labelledby="titre-intro">
+      <div class="serie">Portfolio · BUT Informatique · 2026-2027</div>
+      <h1 id="titre-intro">Nathan<br><span>Duhaut</span></h1>
+      <p class="lead">Étudiant en 3<sup>e</sup> année de <b>BUT Informatique</b> (parcours IAMSI) à l'IUT Montpellier-Sète et en <b>L3 Management, Technologies et Sciences</b> à l'IAE Montpellier. Mon objectif&nbsp;: devenir <b>officier de gendarmerie</b>, en m'appuyant sur une double compétence en informatique et en management.</p>
+      <div class="cta">
+        <a class="btn sign-btn" href="#competences">Mes compétences (AC et CE)</a>
+        <a class="btn" href="#projets">Mes projets</a>
+        <a class="btn" href="docs/NATHAN_DUHAUT_CV.pdf" download>CV (PDF)</a>
+      </div>
+      <ul class="toc" aria-label="Sommaire">
+        <li><a href="#apropos"><small>km 0</small>À propos<span>Qui je suis, ma formation</span></a></li>
+        <li><a href="#objectif"><small>km 5</small>Objectif officier<span>Mon projet après le BUT</span></a></li>
+        <li><a href="#competences"><small>km 10</small>Compétences<span>AC, CE et traces, en un tableau</span></a></li>
+        <li><a href="#projets"><small>km 15</small>Projets<span>6 projets détaillés</span></a></li>
+        <li><a href="#hors-ecran"><small>km 20</small>Hors écran<span>Vélo, club, jobs</span></a></li>
+        <li><a href="#contact"><small>km 25</small>Contact<span>E-mail, CV, GitHub, LinkedIn</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ===================== À PROPOS ===================== -->
+    <section data-step data-stop="now" id="apropos" aria-labelledby="titre-apropos">
+      <div class="sec-title"><div class="km">Km<b>0</b></div><h2 id="titre-apropos">À propos</h2></div>
+      <p class="lead">J'ai 20 ans. Je me décris comme rigoureux, sérieux et curieux.</p>
+      <p>Je suis en 3<sup>e</sup> année de BUT Informatique, dans le parcours <b>IAMSI</b> (Intégration d'applications et management du système d'information), en formation initiale. Cette année, je suis aussi, en parallèle et en e-learning, une <b>L3 MTS</b> (Management, Technologies et Sciences) à l'IAE Montpellier.</p>
+      <p>Ce qui m'intéresse le plus dans l'informatique, c'est le lien entre la technique et les métiers&nbsp;: comprendre un besoin, organiser une équipe, coordonner un projet jusqu'au rendu. J'aime moins le code pour lui-même que ce qu'il permet d'organiser. C'est pour cela que je me tourne vers le management, avec un but précis&nbsp;: commander une équipe sur le terrain, comme officier de gendarmerie.</p>
+      <dl class="facts">
+        <div><dt>Formation</dt><dd>BUT Informatique, 3<sup>e</sup> année</dd></div>
+        <div><dt>Parcours</dt><dd>IAMSI</dd></div>
+        <div><dt>En parallèle</dt><dd>L3 MTS, IAE Montpellier</dd></div>
+        <div><dt>Stage</dt><dd>GSI-Concept, dès le 5 avril 2027</dd></div>
+      </dl>
+
+      <h3 class="sub">Ma formation</h3>
+      <ol class="timeline">
+        <li><div class="when">2024</div><h4>Bac général</h4><p>Spécialités mathématiques, NSI et SES.</p></li>
+        <li><div class="when">2024-2025 · BUT 1</div><h4>Les bases</h4><p>Programmation, bases de données, premiers projets en équipe, dont l'interface du <a href="projet-pokemon-tcg.html">jeu Pokémon TCG</a>.</p></li>
+        <li><div class="when">2025-2026 · BUT 2</div><h4>Le parcours IAMSI</h4><p>Gestion de projet agile et intégration d'applications&nbsp;: <a href="projet-ctf.html">le CTF Snow Bear</a> comme Scrum Master, puis <a href="projet-gate-k.html">Gate K</a> avec toute la classe.</p></li>
+        <li class="now"><div class="when">2026-2027 · BUT 3 + L3 MTS · aujourd'hui</div><h4>La double compétence</h4><p>Chef de projet de <a href="projet-pochette.html">Pochette</a>, un PGI d'association, développement d'<a href="projet-dolibarr.html">un module Dolibarr</a> et, à l'IAE, <a href="projet-l3-mts.html">la L3 MTS</a>. Stage de 16 semaines chez GSI-Concept à partir du 5 avril 2027.</p></li>
+      </ol>
+    </section>
+
+    <!-- ===================== OBJECTIF OFFICIER ===================== -->
+    <section id="objectif" aria-labelledby="titre-objectif">
+      <div class="sec-title"><div class="km">Km<b>5</b></div><h2 id="titre-objectif">Objectif officier</h2></div>
+      <p class="lead">Je veux devenir <b>officier de gendarmerie</b>, pour commander sur le terrain.</p>
+      <p>Mon chemin&nbsp;: terminer le BUT Informatique et la L3 MTS, poursuivre en <b>master à l'IAE</b> (je n'ai pas encore choisi lequel), puis passer le <b>concours externe d'officier de gendarmerie</b>, qui demande un bac+5. Ce qui m'attire&nbsp;: servir et être utile, commander une équipe, le cadre et l'action.</p>
+      <p>Pourquoi le management plutôt que l'informatique pure&nbsp;? Parce que ce qui me plaît, c'est de faire le lien entre la technique et les métiers, d'organiser et de coordonner. Le master garde aussi mes options ouvertes. Et si le concours ne passe pas du premier coup, je le repasserai&nbsp;; sinon, j'entrerai comme sous-officier.</p>
+
+      <h3 class="sub" id="frise-titre">La frise, du déclic au concours</h3>
+      <ol class="frise" aria-labelledby="frise-titre">
+        <li class="done" data-stop="declic"><div class="when">En 4<sup>e</sup>, pendant le covid</div><h3>Le déclic</h3><p>En cherchant un stage de 3<sup>e</sup>, je regarde des documentaires sur les forces de l'ordre. L'envie de servir ne m'a plus quitté.</p></li>
+        <li class="done" data-stop="cadets"><div class="when">2023-2024 · Gard</div><h3>Les cadets de la gendarmerie, sorti major</h3><p>Une année pour découvrir les métiers de la gendarmerie&nbsp;: la cohésion, le cadre et l'exigence. J'en sors major de ma promotion.</p></li>
+        <li class="now" data-stop="now"><div class="when">2026-2027 · vous êtes ici</div><h3>BUT 3 Informatique + L3 MTS</h3><p>La double compétence&nbsp;: l'informatique à l'IUT, le management à l'IAE.</p></li>
+        <li data-stop="pmg"><div class="when">Février 2027</div><h3>Préparation militaire gendarmerie (PMG)</h3><p>Puis l'engagement dans la réserve.</p></li>
+        <li data-stop="stage"><div class="when">À partir du 5 avril 2027 · 16 semaines</div><h3>Stage chez GSI-Concept</h3><p>Un éditeur de logiciels pour les collectivités territoriales. Je développerai de nouvelles fonctionnalités de son logiciel Sineo, côté serveur et interface, à partir des spécifications de l'équipe produit&nbsp;: analyser les spécifications et signaler les points flous, être force de proposition, tester et corriger en recette, suivre les pratiques de l'équipe (gestion de versions, relecture de code, documentation) et présenter mes réalisations.</p></li>
+        <li data-stop="master"><div class="when">Après le BUT</div><h3>Master à l'IAE</h3><p>Pour atteindre le bac+5 exigé par le concours. Le master n'est pas encore choisi.</p></li>
+        <li class="goal" data-stop="og"><div class="when">L'arrivée</div><h3>Concours externe d'officier de gendarmerie</h3><p>Objectif&nbsp;: le commandement sur le terrain.</p></li>
+      </ol>
+
+      <div class="draft">
+        <span class="draft-tag">Brouillon à relire</span>
+        <h3 class="sub">Mon message en une phrase</h3>
+        <blockquote><p>Je veux devenir officier de gendarmerie, en passant par un master de management à l'IAE après mon BUT Informatique et ma L3 MTS. Je sais organiser une équipe et mener un projet jusqu'au bout, comme le montrent Pochette, que j'ai piloté comme chef de projet, et ma sortie major des cadets de la gendarmerie.</p></blockquote>
+      </div>
+    </section>
+
+    <!-- ===================== COMPÉTENCES ===================== -->
+    <section data-step data-stop="now" id="competences" aria-labelledby="titre-competences">
+      <div class="sec-title"><div class="km">Km<b>10</b></div><h2 id="titre-competences">Compétences</h2></div>
+      <p class="lead">Mon portfolio d'apprentissage part du référentiel du BUT Informatique, parcours IAMSI.</p>
+      <p>Pour chaque apprentissage critique (AC), j'indique la composante essentielle (CE) qui précise comment je l'ai mis en œuvre, le projet où se trouve la trace et le niveau que j'estime avoir atteint. Chaque lien mène directement à l'argumentation et à la preuve dans la page du projet. Les intitulés sont ceux du programme national.</p>
+      <p class="muted">Niveaux estimés&nbsp;: <b>Application</b> (je l'ai fait avec un cadre ou de l'aide), <b>Maîtrise</b> (je le fais seul et je sais justifier mes choix), <b>Expertise</b> (je peux l'expliquer et le transmettre). <b>À travailler</b>&nbsp;: pas encore de trace solide.</p>
+
+      <h3 class="sub">BUT 3 · les compétences de niveau 3 du parcours IAMSI</h3>
+
+      <table class="ac-table">
+        <caption>Compétence 1 · Réaliser — Adapter des applications sur un ensemble de supports</caption>
+        <thead><tr><th scope="col">Apprentissage critique</th><th scope="col">Composante essentielle associée</th><th scope="col">Trace</th><th scope="col">Niveau estimé</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="code">AC31.01</span> Choisir et implémenter les architectures adaptées</th><td><b>CE1.06</b> en choisissant les ressources techniques appropriées</td><td><a href="projet-pochette.html#ac31-01">Pochette&nbsp;: la recherche globale</a><br><a href="projet-dolibarr.html#ac31-01">Module Dolibarr&nbsp;: export PDF</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="code">AC31.02</span> Faire évoluer une application existante</th><td><b>CE1.04</b> en veillant à la qualité du code et à sa documentation<br><b>CE1.01</b> en respectant les besoins décrits par le client</td><td><a href="projet-dolibarr.html#ac31-02">Module Dolibarr</a><br><a href="projet-pochette.html#ac31-02">Pochette&nbsp;: l'espace admin</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="code">AC31.03</span> Intégrer des solutions dans un environnement de production</th><td><b>CE1.04</b> en veillant à la qualité du code et à sa documentation</td><td><a href="projet-pochette.html#ac31-03">Pochette&nbsp;: tests et mise en production</a></td><td>Application</td></tr>
+        </tbody>
+      </table>
+
+      <table class="ac-table">
+        <caption>Compétence 5 · Conduire — Participer à la conception et à la mise en œuvre d'un projet système d'information</caption>
+        <thead><tr><th scope="col">Apprentissage critique</th><th scope="col">Composante essentielle associée</th><th scope="col">Trace</th><th scope="col">Niveau estimé</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="code">AC35.01</span> Mesurer les impacts économiques, sociétaux et technologiques d'un projet informatique</th><td><b>CE5.02</b> en respectant les règles juridiques et les normes en vigueur<br><b>CE5.03</b> en sensibilisant à une gestion éthique, responsable, durable et interculturelle</td><td><a href="projet-pochette.html#ac35-01">Pochette&nbsp;: le volet RGPD</a><br><a href="projet-l3-mts.html#ac35-01">L3 MTS&nbsp;: économie et théorie de la décision</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="code">AC35.02</span> Savoir intégrer un projet informatique dans le système d'information d'une organisation</th><td><b>CE5.01</b> en communiquant efficacement avec les différents acteurs d'un projet<br><b>CE5.04</b> en adoptant une démarche proactive, créative et critique</td><td><a href="projet-pochette.html#ac35-02">Pochette&nbsp;: brancher l'outil sur l'existant</a><br><a href="projet-l3-mts.html#ac35-02">L3 MTS&nbsp;: le cycle achats dans SAP</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="code">AC35.03</span> Savoir adapter un système d'information</th><td><b>CE5.04</b> en adoptant une démarche proactive, créative et critique</td><td><a href="projet-pochette.html#ac35-03">Pochette&nbsp;: de la passerelle au PGI</a><br><a href="projet-dolibarr.html#ac35-03">Module Dolibarr</a></td><td>Application</td></tr>
+        </tbody>
+      </table>
+
+      <table class="ac-table">
+        <caption>Compétence 6 · Collaborer — Manager une équipe informatique</caption>
+        <thead><tr><th scope="col">Apprentissage critique</th><th scope="col">Composante essentielle associée</th><th scope="col">Trace</th><th scope="col">Niveau estimé</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="code">AC36.01</span> Organiser et partager une veille technologique et informationnelle</th><td><b>CE6.04</b> en développant une communication efficace et collaborative</td><td><a href="projet-pochette.html#ac36-01">Pochette&nbsp;: ce qui manque encore</a></td><td>À travailler</td></tr>
+          <tr><th scope="row"><span class="code">AC36.02</span> Identifier les enjeux de l'économie de l'innovation numérique</th><td><b>CE6.02</b> en accompagnant la mise en œuvre des évolutions informatiques</td><td><a href="projet-l3-mts.html#ac36-02">L3 MTS&nbsp;: économie, marketing, PGI</a></td><td>Application</td></tr>
+          <tr><th scope="row"><span class="code">AC36.03</span> Guider la conduite du changement informatique au sein d'une organisation</th><td><b>CE6.02</b> en accompagnant la mise en œuvre des évolutions informatiques</td><td><a href="projet-l3-mts.html#ac36-03">L3 MTS&nbsp;: l'implantation d'un SI</a><br><a href="projet-pochette.html#ac36-03">Pochette&nbsp;: le changement pour le trésorier</a></td><td>Application</td></tr>
+          <tr><th scope="row"><span class="code">AC36.04</span> Accompagner le management de projet informatique</th><td><b>CE6.01</b> en inscrivant sa démarche au sein d'une équipe pluridisciplinaire<br><b>CE6.04</b> en développant une communication efficace et collaborative</td><td><a href="projet-pochette.html#ac36-04">Pochette&nbsp;: chef de projet</a><br><a href="projet-ctf.html#ac26-03">CTF Snow Bear&nbsp;: Scrum Master (BUT 2)</a></td><td>Maîtrise</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">Compétences 2, 3 et 4 · niveau 2, validé en BUT 2 et réinvesti en BUT 3</h3>
+      <p>Dans le parcours IAMSI, ces compétences s'arrêtent au niveau 2. Je les ai travaillées en BUT 2 et je les ai remobilisées cette année, surtout sur la sécurité des données de Pochette.</p>
+      <table class="ac-table">
+        <caption>Rappel des niveaux 2</caption>
+        <thead><tr><th scope="col">Apprentissage critique</th><th scope="col">Composante essentielle associée</th><th scope="col">Trace</th><th scope="col">Niveau estimé</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="comp">C2 · Optimiser</span><span class="code">AC22.03</span> Comprendre les enjeux et moyens de sécurisation des données et du code</th><td><b>CE2.04</b> en justifiant les choix et validant les résultats</td><td><a href="projet-ctf.html#ac22-03">CTF Snow Bear&nbsp;: concevoir des défis</a><br><a href="projet-pochette.html#ac22-03">Pochette&nbsp;: une recherche sans faille</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="comp">C3 · Administrer</span><span class="code">AC23.01</span> Concevoir et développer des applications communicantes</th><td><b>CE3.01</b> en sécurisant le système d'information</td><td><a href="projet-gate-k.html#ac23-01">Gate K&nbsp;: le hub et ses webhooks signés</a></td><td>Application</td></tr>
+          <tr><th scope="row"><span class="comp">C3 · Administrer</span><span class="code">AC23.03</span> Sécuriser les services et données d'un système</th><td><b>CE3.03</b> en appliquant les normes en vigueur et les bonnes pratiques architecturales et de sécurité</td><td><a href="projet-pochette.html#ac23-03">Pochette&nbsp;: les droits de l'espace admin</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="comp">C4 · Gérer</span><span class="code">AC24.02</span> Assurer la sécurité des données (intégrité et confidentialité)</th><td><b>CE4.01</b> en respectant les réglementations sur le respect de la vie privée et la protection des données personnelles</td><td><a href="projet-pochette.html#ac24-02">Pochette&nbsp;: anonymisation et export RGPD</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="comp">C4 · Gérer</span><span class="code">AC24.03</span> Organiser la restitution de données à travers la programmation et la visualisation</th><td><b>CE4.05</b> en assurant la cohérence et la qualité</td><td><a href="projet-dolibarr.html#ac24-03">Module Dolibarr&nbsp;: tableaux, CSV et PDF</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="comp">C5 · Conduire</span><span class="code">AC25.04</span> Définir et mettre en œuvre une démarche de suivi de projet</th><td><b>CE5.01</b> en communiquant efficacement avec les différents acteurs d'un projet</td><td><a href="projet-ctf.html#ac25-04">CTF Snow Bear&nbsp;: sprints et rétrospectives</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="comp">C6 · Collaborer</span><span class="code">AC26.03</span> Mobiliser les compétences interpersonnelles pour travailler dans une équipe informatique</th><td><b>CE6.04</b> en développant une communication efficace et collaborative</td><td><a href="projet-ctf.html#ac26-03">CTF Snow Bear</a><br><a href="projet-gate-k.html#ac26-03">Gate K&nbsp;: une équipe de vingt</a></td><td>Maîtrise</td></tr>
+        </tbody>
+      </table>
+
+      <div class="draft" id="bilan">
+        <span class="draft-tag">Brouillon à réécrire avec mes mots</span>
+        <h3 class="sub">Mon bilan du semestre 5</h3>
+        <p><b>Ai-je atteint les objectifs&nbsp;?</b> En grande partie pour les compétences Réaliser et Conduire. Pour Collaborer, l'accompagnement du management de projet (AC36.04) est acquis grâce à Pochette, mais il me reste à organiser une vraie veille partagée (AC36.01) et à accompagner un changement auprès de vrais utilisateurs (AC36.03)&nbsp;: c'est ce que je veux travailler pendant le stage.</p>
+        <p><b>Ce que j'ai mis en pratique.</b> Le suivi de projet agile (sprints, backlog, burn-up), le RGPD et la sécurité des données, l'extension d'un progiciel existant.</p>
+        <p><b>La difficulté.</b> L'équipe&nbsp;: répartir le travail entre quatre personnes, suivre l'avancement et faire le lien avec les enseignants.</p>
+        <p><b>Ce qui m'a plu.</b> Le rendu final de Pochette&nbsp;: un service qui peut vraiment servir à des associations.</p>
+        <p><b>Ce qui m'a paru plus difficile.</b> Mener de front le BUT et la L3 MTS&nbsp;: exigeant, mais gérable.</p>
+        <p><b>Comment la formation a fait évoluer mon projet.</b> Le parcours IAMSI et la L3 m'ont montré que ma place est entre la technique et l'organisation. C'est ce qui m'oriente vers un master de management avant le concours d'officier.</p>
+      </div>
+    </section>
+
+    <!-- ===================== PROJETS ===================== -->
+    <section data-step data-stop="now" id="projets" aria-labelledby="titre-projets">
+      <div class="sec-title"><div class="km">Km<b>15</b></div><h2 id="titre-projets">Projets</h2></div>
+      <p>Six projets, du plus récent au plus ancien. Chaque page présente le contexte et les contraintes, les méthodes, les résultats avec des preuves commentées, ma contribution personnelle et les AC et CE travaillés.</p>
+
+      <p class="year-label">BUT 3 · 2026-2027</p>
+      <div class="projects">
+        <article class="proj lead-proj">
+          <span class="n" aria-hidden="true">1</span>
+          <h3><a href="projet-pochette.html">Pochette, un PGI d'association</a></h3>
+          <div class="meta">SAÉ BUT 3 · Équipe de 4 · Chef de projet</div>
+          <p>Un seul outil pour récupérer l'argent d'une association (HelloAsso, Billetweb, saisies à la main) et tenir sa comptabilité et son fichier d'adhérents sans ressaisie. Mes parties&nbsp;: l'espace d'administration, la recherche globale et le RGPD.</p>
+          <div class="extra"><a class="btn" href="https://pochette.rexcorp.site/" target="_blank" rel="noopener">Démo en ligne ↗</a></div>
+        </article>
+        <article class="proj">
+          <span class="n" aria-hidden="true">2</span>
+          <h3><a href="projet-dolibarr.html">Module Dolibarr de statistiques de ventes</a></h3>
+          <div class="meta">R5.D.04 Développement pour progiciels · Décembre 2026</div>
+          <p>Un module ajouté au PGI Dolibarr&nbsp;: top et pires ventes, ventes par catégorie, exports CSV et PDF.</p>
+        </article>
+        <article class="proj">
+          <span class="n" aria-hidden="true">3</span>
+          <h3><a href="projet-l3-mts.html">L3 MTS à l'IAE Montpellier</a></h3>
+          <div class="meta">E-learning · En parallèle du BUT 3</div>
+          <p>Théorie de la décision, SAP S/4HANA (achats et finance), comptabilité, économie, marketing&nbsp;: le versant management de ma double compétence.</p>
+        </article>
+      </div>
+
+      <p class="year-label">BUT 2 · 2025-2026</p>
+      <div class="projects">
+        <article class="proj">
+          <span class="n" aria-hidden="true">4</span>
+          <h3><a href="projet-gate-k.html">Gate K, le hub des CTF</a></h3>
+          <div class="meta">SAÉ 4.01 · Toute la classe · Fédération Française des CTF</div>
+          <p>Une plateforme qui centralise les compétitions de cybersécurité hébergées sur CTFd&nbsp;: un compte unique, des scores remontés en temps réel, un bot Discord.</p>
+        </article>
+        <article class="proj">
+          <span class="n" aria-hidden="true">5</span>
+          <h3><a href="projet-ctf.html">Opération Snow Bear, un CTF</a></h3>
+          <div class="meta">SAÉ S3.01 · Équipe de 4 · Scrum Master</div>
+          <p>Une compétition de cybersécurité au scénario militaire, sur CTFd&nbsp;: 26 défis, dont 12 que j'ai conçus.</p>
+        </article>
+      </div>
+
+      <p class="year-label">BUT 1 · 2024-2025</p>
+      <div class="projects">
+        <article class="proj">
+          <span class="n" aria-hidden="true">6</span>
+          <h3><a href="projet-pokemon-tcg.html">Pokémon TCG, interface JavaFX</a></h3>
+          <div class="meta">SAÉ S2.01 · Mai-juin 2025 · Équipe</div>
+          <p>L'interface graphique d'un jeu de cartes, construite autour d'un moteur de jeu fourni et non modifiable.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== HORS ÉCRAN ===================== -->
+    <section data-step data-stop="pmg" id="hors-ecran" aria-labelledby="titre-hors">
+      <div class="sec-title"><div class="km">Km<b>20</b></div><h2 id="titre-hors">Hors écran</h2></div>
+      <p class="lead">Quand je ne suis pas devant un écran, je suis souvent sur un vélo.</p>
+      <p>Je cours au <b>Vélo Club Mont-Aigoual Pays Viganais</b>, en VTT et en cyclo-cross, en compétition régionale et nationale, avec de l'entraînement sur route.</p>
+      <div class="podium">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="14" width="9" height="15" fill="#f2eee0"/><rect x="10.5" y="7" width="9" height="22" fill="#f4c51c"/><rect x="20" y="18" width="9" height="11" fill="#f2eee0"/><text x="5.5" y="25" font-size="9" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="#1d1d1b">2</text></svg>
+        <span>Vice-champion régional de XCE en 2026</span>
+      </div>
+      <p class="muted" style="margin-top:6px">Le XCE, ou cross-country éliminatoire&nbsp;: des sprints courts en VTT, par manches à élimination.</p>
+      <div class="cards2">
+        <div class="card"><h3>Le club</h3><p>Un club très soudé&nbsp;: je donne un coup de main bénévole sur les manifestations, on part en stage de cohésion, et j'encadre de temps en temps les petits de l'école de vélo, pour des activités et des sorties.</p></div>
+        <div class="card"><h3>Ce que le vélo m'apprend</h3><ul class="list"><li>Endurer.</li><li>Préparer et planifier.</li><li>M'adapter au terrain.</li><li>Le collectif.</li></ul></div>
+        <div class="card"><h3>Objectifs 2027</h3><p>Plus de course à pied et de renforcement pour préparer la PMG de février, puis quelques courses en VTT et en gravel.</p></div>
+        <div class="card"><h3>Jobs</h3><ul class="list"><li><b>Bar-restaurant</b>&nbsp;: nettoyage et livraisons, la rigueur et le sens du service.</li><li><b>Animateur en colonie de vacances</b>&nbsp;: des activités pour les enfants, l'adaptation, le travail en équipe et les responsabilités.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section data-step id="contact" aria-labelledby="titre-contact">
+      <div class="sec-title"><div class="km">Km<b>25</b></div><h2 id="titre-contact">Contact et CV</h2></div>
+      <p class="lead">Une question sur un projet, un stage, une alternance&nbsp;? Écrivez-moi.</p>
+      <div class="exits">
+        <a href="mailto:nathan.duhaut@etu.umontpellier.fr">E-mail<small>nathan.duhaut@etu.umontpellier.fr</small></a>
+        <a href="docs/NATHAN_DUHAUT_CV.pdf" download>CV<small>Télécharger le PDF</small></a>
+        <a href="https://github.com/Ndht30/" target="_blank" rel="noopener">GitHub<small>github.com/Ndht30</small></a>
+        <a href="https://www.linkedin.com/in/nathan-duhaut-6589b8327/" target="_blank" rel="noopener">LinkedIn<small>Nathan Duhaut</small></a>
+        <a href="https://pochette.rexcorp.site/" target="_blank" rel="noopener">Démo Pochette<small>pochette.rexcorp.site</small></a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>© 2026 Nathan Duhaut · Étudiant en BUT Informatique à l'IUT Montpellier-Sète</p>
+      <p>Référentiel cité&nbsp;: programme national du BUT Informatique, parcours D (IAMSI).</p>
+    </footer>
+  </main>
+
+  <aside class="mapcol" aria-hidden="true">
+    <canvas id="map"></canvas>
+    <div class="signs" id="signs"></div>
+    <div class="caption">Sur la carte : <b id="here">vue d'ensemble</b></div>
+    <div class="profile">
+      <div class="stats"><span>Distance<b id="km">0,0 km</b></span><span>Alt.<b id="alt" style="font-size:15px">—</b></span></div>
+      <div class="graph"><svg id="prof"></svg></div>
     </div>
-</nav>
+  </aside>
+</div>
 
-<!-- Hero Section -->
-<section class="hero">
-    <div class="container">
-        <h1>Développeur & Passionné d'Informatique</h1>
-        <p class="subtitle">Étudiant en deuxième année de BUT Informatique • IUT Montpellier-Sète</p>
-        <div class="hero-buttons">
-            <a href="realisations.html" class="btn btn-primary">Voir mes réalisations →</a>
-            <a href="#contact" class="btn btn-secondary">Contactez-moi</a>
-        </div>
-    </div>
-</section>
-
-<!-- About Section -->
-<section class="about" id="about">
-    <div class="container">
-        <div class="about-content">
-            <h2>À propos de moi</h2>
-            <p>Je m'appelle <strong>Nathan Duhaut</strong>, j'ai 19 ans et je suis étudiant en deuxième année de <strong>BUT Informatique</strong> à l'IUT Montpellier-Sète, dans le parcours <strong>IAMSI</strong> (Intégration d'Applications et Management des Systèmes d'Information). J'ai toujours aimé découvrir comment fonctionnent les choses, que ce soit en informatique ou dans le sport, ce qui me pousse autant à coder qu'à m'entraîner pour des compétitions de cyclo-cross et de VTT.</p>
-
-            <h3>Mon Parcours</h3>
-            <p>Après un <strong>bac général</strong> (Maths, NSI, SES), j'ai décidé de m'orienter en BUT Informatique où j'ai découvert beaucoup de nouvelles choses, comme la gestion de projets et la programmation en équipe. J'ai eu l'occasion de travailler sur des <strong>SAÉ</strong> (situations d'apprentissage et d'évaluation) en développement, en analyse de données ou encore en gestion de projets.</p>
-            <p>En deuxième année, j'ai choisi d'intégrer le parcours IAMSI. Le parcours IAMSI permet de développer des compétences en gestion et intégration de solutions informatiques, aussi bien pour des progiciels que des développements sur-mesure. J'apprends à répondre à des besoins spécifiques, à organiser chaque étape d'un projet, à installer et configurer des applications, et à assurer le lien entre technique et métiers au sein d'une équipe informatique.</p>
-            <p>En dehors des études, je pratique le <strong>cyclisme en compétition</strong>, ce qui m'apporte sur l'esprit d'équipe et l'organisation.</p>
-
-            <h3>Expériences</h3>
-            <p>Durant mon parcours universitaire, j'ai réalisé plusieurs <strong>projets académiques</strong>. Les réalisations principales sont détaillées dans la page dédiée aux <a href="realisations.html">réalisations</a>.</p>
-            <p>En dehors des études, j'ai travaillé dans un bar-restaurant pour assurer le nettoyage et les livraisons, ce qui m'a permis de développer rigueur et sens du service. J'ai également été <strong>animateur en colonie de vacances</strong>, organisant des activités ludiques et éducatives pour les enfants. Ces expériences m'ont appris à m'adapter, à travailler en équipe et à prendre des responsabilités.</p>
-        </div>
-        <div>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>Web</h3>
-                    <p><strong>HTML • CSS • PHP</strong><br />Développement d'applications web MVC complètes avec bases de données relationnelles.</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Java</h3>
-                    <p><strong>POO • Algorithmes • Applications</strong><br />Développement orienté objet, structures de données et projets complexes (BUT Informatique).</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Python</h3>
-                    <p><strong>Scripts • Data Analysis • Automatisation</strong><br />Manipulation de données, scripting système et résolution de problèmes algorithmiques.</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Cybersécurité</h3>
-                    <p><strong>Forensics • OSINT • Reverse Engineering</strong><br />Conception de défis CTF, analyse malware, stéganographie et reverse engineering.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Skills Section -->
-<section class="projects" id="skills">
-    <div class="container">
-        <h2 class="section-title-main">Compétences Techniques</h2>
-
-        <!-- Développement -->
-        <h3 class="category-title">Développement</h3>
-        <div class="skills-grid" data-category="dev">
-            <div class="skill-tag dev">Java (POO)</div>
-            <div class="skill-tag dev">PHP (MVC)</div>
-            <div class="skill-tag dev">SQL Avancé</div>
-        </div>
-
-        <!-- Outils/DevOps -->
-        <h3 class="category-title">Outils & DevOps</h3>
-        <div class="skills-grid" data-category="tools">
-            <div class="skill-tag tools">Git/GitHub</div>
-            <div class="skill-tag tools">Docker</div>
-            <div class="skill-tag tools">Linux</div>
-        </div>
-
-        <!-- Cybersécurité -->
-        <h3 class="category-title">Cybersécurité</h3>
-        <div class="skills-grid" data-category="cyber">
-            <div class="skill-tag cyber">Forensics</div>
-            <div class="skill-tag cyber">OSINT</div>
-            <div class="skill-tag cyber">Reverse Engineering</div>
-        </div>
-
-        <!-- Méthodologie -->
-        <h3 class="category-title">Méthodologie</h3>
-        <div class="skills-grid" data-category="method">
-            <div class="skill-tag method">Gestion de Projets</div>
-            <div class="skill-tag method">Méthode Agile</div>
-            <div class="skill-tag method">UML</div>
-        </div>
-    </div>
-</section>
-
-<!-- Projects Preview Section -->
-<section class="projects" id="projects">
-    <div class="container">
-        <h2 class="section-title-main">Projets Phares</h2>
-
-        <div class="projects-grid">
-            <!-- Pokémon TCG - ENTORÉ avec <a> -->
-            <a href="projet-pokemon-tcg.html" class="project-link">
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Pokémon TCG – Interface JavaFX</h3>
-                        <p class="project-subtitle">SAE S2.01 Phase 2 – BUT1</p>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-desc">Interface graphique en JavaFX avec architecture MVC et pattern Façade. Bindings réactifs et gestion des événements utilisateur.</p>
-                        <div class="tech-tags">
-                            <span class="tech-tag">JavaFX</span>
-                            <span class="tech-tag">Java</span>
-                            <span class="tech-tag">MVC</span>
-                            <span class="tech-tag">Architecture</span>
-                        </div>
-                    </div>
-                </div>
-            </a>
-
-            <!-- CTF SNOW BEAR - ENTORÉ avec <a> -->
-            <a href="projet-ctf.html" class="project-link">
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>CTF SNOW BEAR</h3>
-                        <p class="project-subtitle">SAE S3.01 – Cybersécurité</p>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-desc">Plateforme CTF militaire avec 26 défis (Forensics, OSINT, RE, Stégano). Organisation Agile, Scrum Master 2 sprints.</p>
-                        <div class="tech-tags">
-                            <span class="tech-tag">CTFd</span>
-                            <span class="tech-tag">Cybersécurité</span>
-                            <span class="tech-tag">Agile</span>
-                            <span class="tech-tag">Forensics</span>
-                        </div>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="projects-cta">
-            <p class="projects-cta-text">
-                Découvrez le détail complet de mes réalisations, apprentissages et contributions personnelles
-            </p>
-            <a href="realisations.html" class="btn btn-primary projects-cta-button">Consulter les Réalisations Détaillées</a>
-        </div>
-    </div>
-</section>
-
-<!-- CV Section -->
-<section class="cv">
-    <div class="container">
-        <h2 class="section-title-main">Mon CV</h2>
-        <p class="cv-intro">
-            Aperçu de mon CV (version PDF intégrée) avec possibilité de l'ouvrir dans un nouvel onglet ou de le télécharger.
-        </p>
-
-        <div class="cv-frame">
-            <iframe
-                    src="docs/NATHAN_DUHAUT_CV.pdf#view=FitH"
-                    title="Mon CV - Nathan Duhaut"
-                    style="width: 100%; height: 600px; border: none;">
-            </iframe>
-            <!-- Fallback DEHORS de l'iframe -->
-            <noscript>
-                <p class="cv-fallback">
-                    JavaScript est désactivé ou votre navigateur ne peut pas afficher le PDF.
-                    <a href="docs/NATHAN_DUHAUT_CV.pdf" target="_blank" rel="noopener">Ouvrir le CV</a>.
-                </p>
-            </noscript>
-        </div>
-
-        <div class="cv-buttons">
-            <a href="docs/NATHAN_DUHAUT_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir le CV en PDF</a>
-            <a href="docs/NATHAN_DUHAUT_CV.pdf" download class="btn btn-secondary">Télécharger le CV</a>
-        </div>
-    </div>
-</section>
-
-
-<!-- Stats Section ✅ AVEC H2 -->
-<section class="stats" aria-labelledby="stats-title">
-    <div class="container">
-        <h2 id="stats-title" class="sr-only">Mes statistiques</h2>
-        <div class="stats-grid">
-            <div class="stat">
-                <div class="stat-number" data-target="2">2</div>
-                <div class="stat-label">Années en BUT Informatique</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number" data-target="10" data-suffix="+">10+</div>
-                <div class="stat-label">Projets réalisés</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number" data-target="9" data-suffix="+">9+</div>
-                <div class="stat-label">Domaines maîtrisés</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Contact Section -->
-<section class="contact" id="contact">
-    <div class="container">
-        <h2>Intéressé par une collaboration ?</h2>
-        <p>N'hésitez pas à me contacter pour discuter de projets ou d'opportunités</p>
-        <div class="contact-buttons">
-            <a href="docs/NATHAN_DUHAUT_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">
-                Télécharger mon CV (PDF)
-            </a>
-            <a href="mailto:nathan.duhaut@etu.umontpellier.fr" class="btn btn-secondary">
-                <i class="fa-solid fa-envelope"></i>&nbsp;Envoyer un Email
-            </a>
-            <a href="https://github.com/Ndht30/" target="_blank" rel="noopener" class="btn btn-secondary btn-github">
-                <i class="fa-brands fa-github"></i>&nbsp;GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/nathan-duhaut-6589b8327/" target="_blank" rel="noopener" class="btn btn-secondary btn-linkedin">
-                <i class="fa-brands fa-linkedin"></i>&nbsp;LinkedIn
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- Footer -->
-<footer>
-    <div class="container">
-        <p>&copy; 2025 Nathan DUHAUT - Tous droits réservés</p>
-        <p class="footer-subtext">Étudiant en BUT Informatique à Montpellier</p>
-    </div>
-</footer>
-
-<script src="script.js"></script>
+<script type="module" src="js/accueil.js"></script>
 </body>
 </html>

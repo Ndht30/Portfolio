@@ -1,261 +1,140 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SAE CTF 3.01 – Opération SNOW BEAR</title>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/project-pages.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opération Snow Bear, un CTF (SAÉ S3.01, BUT 2) — Nathan Duhaut</title>
+<meta name="description" content="Opération Snow Bear, SAÉ S3.01 de BUT 2 : une compétition Capture The Flag au scénario militaire sur CTFd. Nathan Duhaut, Scrum Master et concepteur de 12 défis. AC et CE.">
+<link rel="icon" type="image/png" href="img/N.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<div class="container project-container">
-    <header class="header project-header-main">
-        <h1 class="project-title">SAE CTF 3.01 – Opération SNOW BEAR</h1>
-        <p class="project-intro">
-            Projet académique réalisé en 2ème année de BUT Informatique (SAE S3.01).
-            Conception et développement collectifs d'une plateforme Capture The Flag sur le thème militaire,
-            avec 26 défis en cybersécurité. Mise en place d'une organisation Agile et création de défis innovants en Forensics, OSINT, Reverse Engineering et Stéganographie.
-        </p>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">N. <span>Duhaut</span></a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html#apropos">À propos</a></li>
+      <li><a href="index.html#objectif">Objectif</a></li>
+      <li><a href="index.html#competences">Compétences</a></li>
+      <li><a href="index.html#projets" aria-current="page">Projets</a></li>
+      <li><a href="index.html#hors-ecran">Hors écran</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="actions">
+    <a class="btn sign-btn" href="docs/NATHAN_DUHAUT_CV.pdf" download>CV</a>
+  </div>
+</header>
+
+<div class="page">
+  <main id="contenu">
+    <nav class="crumbs" aria-label="Fil d'Ariane">
+      <ol><li><a href="index.html">Accueil</a></li><li><a href="index.html#projets">Projets</a></li><li aria-current="page">CTF Snow Bear</li></ol>
+    </nav>
+    <header class="p-head">
+      <div class="kicker">BUT 2 · SAÉ S3.01 · Semestre 3 · 2025-2026</div>
+      <h1>Opération Snow Bear</h1>
+      <p class="lead">Une compétition de cybersécurité au scénario militaire&nbsp;: 26 défis sur une plateforme CTFd, conçus en équipe de quatre avec une organisation agile. J'en ai conçu 12 et j'ai été Scrum Master pendant deux sprints.</p>
     </header>
+<section id="contexte" aria-labelledby="t-contexte">
+      <div class="sec-title"><div class="km">Km<b>1</b></div><h2 id="t-contexte">Contexte et contraintes</h2></div>
+      <p>Un CTF (Capture The Flag) est une compétition où l'on résout des énigmes de sécurité pour extraire un code secret, le «&nbsp;flag&nbsp;». La SAÉ demandait de concevoir une compétition complète&nbsp;: un scénario, des défis de difficulté progressive et une plateforme pour les héberger.</p>
+      <p>Notre thème, <b>«&nbsp;Opération Snow Bear&nbsp;»</b>, place les joueurs dans la peau d'analystes du renseignement chargés de reconstituer la trajectoire d'un convoi disparu. Chaque défi apporte un indice à l'enquête.</p>
+      <ul class="list">
+        <li><b>Des défis justes</b>&nbsp;: chaque défi doit avoir une solution, un seul flag valide, et des indices pour ne pas bloquer les joueurs.</li>
+        <li><b>Un environnement sûr</b>&nbsp;: les fichiers et binaires fournis ne doivent rien exposer d'autre que le défi.</li>
+        <li><b>Quatre personnes</b>, avec des rôles agiles définis.</li>
+      </ul>
+    </section>
 
-    <article class="project-card">
-        <div class="project-header">
-            <h3>Détails du projet</h3>
-            <div class="project-meta">
-                <div class="meta-item">
-                    <span class="meta-label">Contexte :</span><span>SAE S3.01 – Conception de défis cybersécurité</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Période :</span><span>Semestre 3 (2024-2025)</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Format :</span><span>Travail en équipe Agile (4 personnes)</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Plateforme :</span><span>CTFd • 26 défis créés</span>
-                </div>
-            </div>
-        </div>
+    <section id="methodes" aria-labelledby="t-methodes">
+      <div class="sec-title"><div class="km">Km<b>2</b></div><h2 id="t-methodes">Organisation agile</h2></div>
+      <div class="table-wrap"><table class="data">
+        <caption class="sr-only">Rôles de l'équipe</caption>
+        <thead><tr><th scope="col">Rôle</th><th scope="col">Responsabilités</th><th scope="col">Répartition</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Product Owner</th><td>Définir les priorités, valider les défis</td><td>Une personne, fixe</td></tr>
+          <tr><th scope="row">Scrum Master</th><td>Animer les cérémonies, lever les blocages, faciliter la collaboration</td><td>Rôle tournant&nbsp;; je l'ai tenu pendant 2 sprints</td></tr>
+          <tr><th scope="row">Développeurs</th><td>Concevoir, développer et tester les défis, gérer CTFd</td><td>Les 4 membres</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px">Les tâches étaient suivies sur Trello, sprint par sprint, avec une planification, une démonstration des défis et une rétrospective pour améliorer notre fonctionnement.</p>
+    </section>
 
-        <div class="project-body">
-            <!-- Le Projet -->
-            <section class="project-section">
-                <h3 class="section-title">🎖️ Le Projet</h3>
-                <div class="section-grid-two">
-                    <div class="section-content">
-                        <p>
-                            Cette SAE consiste à concevoir une plateforme Capture The Flag (CTF) complète dans un environnement théâtral immersif.
-                            Un CTF est une compétition de cybersécurité où les participants résolvent des énigmes et exploitent des vulnérabilités pour extraire des « flags » (codes secrets).
-                        </p>
-                        <p class="paragraph-muted">
-                            Le thème militaire retenu – « Opération SNOW BEAR » – plonge les participants dans un scénario d'enquête où ils incarnent des analystes CIA chargés de reconstituer la trajectoire d'un convoi disparu.
-                            La plateforme CTFd, déployée sur serveur, héberge 26 défis répartis en 6 catégories : Cryptographie, Malware Analysis, Secure Code Review, RF & IoT, Reverse Engineering et Web Exploitation.
-                        </p>
-                    </div>
-                    <!-- TODO : captures à fournir (img/ctf_dashboard.webp, img/ctf_challenges.webp).
-                         Une fois ajoutées, remplacer ce bloc par le carrousel (même structure que projet-pokemon-tcg.html). -->
-                    <div class="screenshot-placeholder">
-                        <p class="screenshot-text">Captures de la plateforme CTFd à venir.</p>
-                    </div>
-                </div>
-            </section>
+    <section id="resultats" aria-labelledby="t-resultats">
+      <div class="sec-title"><div class="km">Km<b>3</b></div><h2 id="t-resultats">Résultats</h2></div>
+      <p>La plateforme CTFd a été déployée sur un serveur avec <b>26 défis</b> répartis en plusieurs catégories, testés avant l'ouverture. Chaque défi est documenté&nbsp;: énoncé, indices, flag et solution rédigée (write-up).</p>
+    </section>
 
-            <!-- Méthodologie Agile -->
-            <section class="project-section">
-                <h3 class="section-title">🏃 Méthodologie Agile</h3>
-                <div class="section-content">
-                    <p class="paragraph-spaced">
-                        L'équipe de 4 personnes s'est organisée selon les principes Agile avec une structure définie pour chaque sprint.
-                    </p>
-                    <div class="architecture-box">
-                        <table class="architecture-table">
-                            <tr>
-                                <td>Rôle</td>
-                                <td>Responsabilités</td>
-                                <td>Répartition</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Product Owner</strong></td>
-                                <td>Définir les priorités, valider les défis, s'interfacer avec le client.</td>
-                                <td>1 personne (fixe)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Scrum Master</strong></td>
-                                <td>Animer les cérémonies Agile, lever les blocages, faciliter la collaboration.</td>
-                                <td>Rotation hebdomadaire (<strong>j'ai été SM 2 sprints</strong>)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Développeurs</strong></td>
-                                <td>Concevoir, développer et tester les défis. Gérer l'infrastructure CTFd.</td>
-                                <td>4 personnes (incluant PO et SM)</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <p class="paragraph-spaced" style="margin-top: 16px;">
-                        <strong>Outils :</strong> Trello pour la gestion des tâches par sprint, réunions de planification hebdomadaires,
-                        démonstrations des défis, retrospectives pour améliorer le processus.
-                    </p>
-                </div>
-            </section>
+    <section id="contribution" aria-labelledby="t-contribution">
+      <div class="sec-title"><div class="km">Km<b>4</b></div><h2 id="t-contribution">Ma contribution</h2></div>
+      <div class="role">
+        <div><h3>4 défis de forensics</h3><p>Extraction de métadonnées, récupération de fichiers supprimés, analyse de journaux système, reconstitution de la chronologie d'une intrusion.</p></div>
+        <div><h3>3 défis d'OSINT</h3><p>Recherche en sources ouvertes&nbsp;: sociétés écrans, géolocalisation, présence en ligne.</p></div>
+        <div><h3>3 défis de rétro-ingénierie</h3><p>Des binaires en C, du code obscurci, des secrets cachés dans un programme compilé.</p></div>
+        <div><h3>2 défis de stéganographie</h3><p>Des informations dissimulées dans des images et du son.</p></div>
+        <div><h3>Scrum Master</h3><p>Deux sprints&nbsp;: animer les cérémonies, répartir la charge, lever les blocages.</p></div>
+        <div><h3>Plateforme</h3><p>Configuration de CTFd&nbsp;: permissions, validation des flags, suivi de la plateforme.</p></div>
+      </div>
+    </section>
 
-            <!-- Catégories de Défis -->
-            <section class="project-section">
-                <h3 class="section-title">🔐 Catégories de Défis</h3>
-                <div class="ihm-grid">
-                    <div class="ihm-card ihm-card-main">
-                        <h4>Cryptographie</h4>
-                        <p>Décryptage, cassage de chiffres et analyse cryptographique militaire.</p>
-                    </div>
-                    <div class="ihm-card ihm-card-accent">
-                        <h4>Malware Analysis</h4>
-                        <p>Dissection de code hostile et isolation de charges utiles.</p>
-                    </div>
-                    <div class="ihm-card ihm-card-success">
-                        <h4>Secure Code Review</h4>
-                        <p>Audit de code source pour bugs mémoire et injections SQL.</p>
-                    </div>
-                    <div class="ihm-card ihm-card-alt">
-                        <h4>RF & IoT</h4>
-                        <p>Interception de signaux RF/Bluetooth/Zigbee.</p>
-                    </div>
-                    <div class="ihm-card ihm-card-main">
-                        <h4>Reverse Engineering</h4>
-                        <p>Désassemblage de binaires et exposition de portes dérobées.</p>
-                    </div>
-                    <div class="ihm-card ihm-card-accent">
-                        <h4>Web Exploitation</h4>
-                        <p>Exploitation XSS, CSRF, SQLi sur applications web.</p>
-                    </div>
-                </div>
-            </section>
+    <section id="competences" aria-labelledby="t-competences">
+      <div class="sec-title"><div class="km">Km<b>5</b></div><h2 id="t-competences">AC et CE travaillés</h2></div>
+      <article class="ac" id="ac26-03">
+        <h3><span class="code">AC26.03</span> Mobiliser les compétences interpersonnelles pour travailler dans une équipe informatique</h3>
+        <p class="link">Comme Scrum Master, j'ai mobilisé mes compétences interpersonnelles (AC26.03) <b>en développant une communication efficace et collaborative</b> (CE6.04).</p>
+        <p>Le rôle de Scrum Master ne donne pas d'autorité&nbsp;: il faut faire avancer l'équipe en facilitant. Pendant mes deux sprints, j'ai animé les points d'équipe, repéré qui était bloqué et réparti la charge. C'était ma première expérience d'animation d'une équipe, que j'ai ensuite prolongée comme chef de projet de <a href="projet-pochette.html#ac36-04">Pochette</a>.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#methodes">les rôles de l'équipe</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac25-04">
+        <h3><span class="code">AC25.04</span> Définir et mettre en œuvre une démarche de suivi de projet</h3>
+        <p class="link">Nous avons suivi le projet par sprints (AC25.04) <b>en communiquant efficacement avec les différents acteurs du projet</b> (CE5.01).</p>
+        <p>Le tableau Trello par sprint, la démonstration des défis au product owner et la rétrospective ont donné un rythme régulier au projet. La rétrospective servait à dire ce qui n'allait pas et à ajuster notre façon de travailler pour le sprint suivant.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#methodes">l'organisation agile</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac22-03">
+        <h3><span class="code">AC22.03</span> Comprendre les enjeux et moyens de sécurisation des données et du code</h3>
+        <p class="link">Concevoir une faille, c'est comprendre comment on la protège (AC22.03)&nbsp;: j'ai conçu mes défis <b>en justifiant les choix et validant les résultats</b> (CE2.04).</p>
+        <p>Pour cacher un secret dans un binaire ou des métadonnées, il faut savoir où un attaquant le cherchera. Chaque défi que j'ai conçu a été résolu de bout en bout avant d'être publié, avec les outils d'un joueur (Ghidra, Wireshark, binwalk, exiftool), pour valider qu'il avait une solution et une seule. Ces défis montrent aussi le revers&nbsp;: des métadonnées oubliées ou un fichier mal supprimé suffisent à faire fuir une information.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#contribution">mes 12 défis</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+    </section>
+    <nav class="next" aria-label="Autres projets">
+      <a class="btn" href="projet-gate-k.html">← Gate K</a>
+      <a class="btn" href="index.html#competences">Tableau des compétences</a>
+      <a class="btn sign-btn" href="projet-pokemon-tcg.html">Pokémon TCG →</a>
+    </nav>
+  </main>
 
-            <!-- Ma Contribution -->
-            <section class="project-section">
-                <h3 class="section-title">👨‍💻 Ma Contribution</h3>
-                <div class="section-content">
-                    <div class="contrib-box">
-                        <div class="contrib-item">
-                            <p class="contrib-title">Défis Forensics</p>
-                            <p class="contrib-text">
-                                Conception de 4 défis : extraction de métadonnées, récupération de fichiers supprimés,
-                                analyse de logs système et reconstruction de timeline d'intrusion.
-                            </p>
-                        </div>
-                        <div class="contrib-item">
-                            <p class="contrib-title">Défis OSINT</p>
-                            <p class="contrib-text">
-                                Création de 3 défis : recherche de sociétés écrans, géolocalisation,
-                                analyse de présence digitale.
-                            </p>
-                        </div>
-                        <div class="contrib-item">
-                            <p class="contrib-title">Reverse Engineering</p>
-                            <p class="contrib-text">
-                                3 défis RE : binaires C, obfuscation de code, extraction de secrets compilés.
-                            </p>
-                        </div>
-                        <div class="contrib-item">
-                            <p class="contrib-title">Stéganographie</p>
-                            <p class="contrib-text">
-                                2 défis : dissimulation dans images/audio, techniques classiques et modernes.
-                            </p>
-                        </div>
-                        <div class="contrib-item">
-                            <p class="contrib-title">Scrum Master</p>
-                            <p class="contrib-text">
-                                Animation de 2 sprints : cérémonies Agile, gestion de charge, levée de blocages.
-                            </p>
-                        </div>
-                        <div class="contrib-item">
-                            <p class="contrib-title">Infrastructure</p>
-                            <p class="contrib-text">
-                                Configuration CTFd, gestion permissions, validation flags, monitoring plateforme.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Compétences Mobilisées -->
-            <section class="project-section">
-                <h3 class="section-title">⚡ Compétences mobilisées</h3>
-                <div class="section-grid-two">
-                    <div class="highlight-block highlight-primary">
-                        <h4>Compétences techniques</h4>
-                        <ul>
-                            <li>Conception défis cybersécurité (Forensics, OSINT, RE, Stéganographie)</li>
-                            <li>Outils : binwalk, Ghidra, Wireshark, exiftool</li>
-                            <li>Défis web PHP et environnements de test sécurisés</li>
-                            <li>Déploiement plateforme CTFd sur serveur</li>
-                            <li>Documentation flags et write-ups</li>
-                        </ul>
-                    </div>
-                    <div class="highlight-block highlight-accent">
-                        <h4>Technologies utilisées</h4>
-                        <ul>
-                            <li><strong>Plateforme :</strong> CTFd</li>
-                            <li><strong>Dev :</strong> PHP, Python, JavaScript</li>
-                            <li><strong>Outils :</strong> Docker, Git, Trello, Linux</li>
-                            <li><strong>Méthode :</strong> Agile/Scrum</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Savoir-être -->
-            <section class="project-section">
-                <h3 class="section-title">🤝 Savoir-être</h3>
-                <div class="section-content">
-                    <ul>
-                        <li>Collaboration Agile avec rôles définis et entraide technique</li>
-                        <li>Communication technique et feedback en rétrospectives</li>
-                        <li>Leadership en tant que Scrum Master (2 sprints)</li>
-                        <li>Agilité : adaptation aux changements et itération rapide</li>
-                        <li>Pédagogie : création défis progressifs avec hints</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- Acquis -->
-            <section class="project-section">
-                <h3 class="section-title">🎯 Acquis</h3>
-                <div class="section-content">
-                    <p><strong>Principaux :</strong> concevoir épreuves cybersécurité de A à Z, maîtriser Forensics/OSINT/RE/Stégano,
-                        animer équipe Agile, déployer infrastructure CTFd.</p>
-                    <p><strong>Réalisé :</strong> 12+ défis conçus, 2 sprints animés comme SM, déploiement plateforme testée.</p>
-                </div>
-            </section>
-
-            <!-- Résumé -->
-            <section class="project-section">
-                <h3 class="section-title">🚀 Résumé</h3>
-                <div class="section-content">
-                    <p>
-                        Projet pivot consolidant compétences cybersécurité (Forensics, OSINT, RE, Stéganographie) et gestion Agile.
-                        Première expérience complète de conception d'épreuves techniques avec immersion narrative.
-                    </p>
-                </div>
-            </section>
-        </div>
-    </article>
-
-    <div class="nav-buttons">
-        <a href="realisations.html" class="btn btn-secondary">Retour aux réalisations</a>
-        <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
+  <aside class="fiche" aria-label="Fiche du projet">
+    <div class="box">
+      <h2>Fiche du projet</h2>
+      <dl>
+        <dt>Cadre</dt><dd>SAÉ S3.01, conception de défis de cybersécurité</dd>
+        <dt>Période</dt><dd>BUT 2, semestre 3</dd>
+        <dt>Équipe</dt><dd>4 personnes</dd>
+        <dt>Mon rôle</dt><dd>Scrum Master (2 sprints), conception de 12 défis, configuration de CTFd</dd>
+        <dt>Outils</dt><dd>CTFd, Docker, Ghidra, Wireshark, binwalk, exiftool, Trello</dd>
+      </dl>
     </div>
-</div>
+    <nav class="box" aria-label="Sur cette page">
+      <h2>Sur cette page</h2>
+      <ol>
+        <li><a href="#contexte">Contexte et contraintes</a></li>
+        <li><a href="#methodes">Organisation agile</a></li>
+        <li><a href="#resultats">Résultats</a></li>
+        <li><a href="#contribution">Ma contribution</a></li>
+        <li><a href="#competences">AC et CE travaillés</a></li>
+      </ol>
+    </nav>
+  </aside>
 
-<!-- Lightbox -->
-<div class="lightbox" id="img-lightbox">
-    <div class="lightbox-backdrop"></div>
-    <div class="lightbox-content">
-        <button class="lightbox-btn lightbox-prev" aria-label="Précédent">‹</button>
-        <img id="lightbox-img" src="" alt="Aperçu">
-        <button class="lightbox-btn lightbox-next" aria-label="Suivant">›</button>
-    </div>
+  <footer class="page-foot">© 2026 Nathan Duhaut · Étudiant en BUT Informatique à l'IUT Montpellier-Sète · Intitulés des AC et CE&nbsp;: programme national du BUT Informatique, parcours D (IAMSI)</footer>
 </div>
-
 </body>
 </html>

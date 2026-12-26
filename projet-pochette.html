@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pochette, un PGI d'association (SAÉ BUT 3) — Nathan Duhaut</title>
+<meta name="description" content="Pochette, SAÉ de BUT 3 IAMSI : un PGI d'association connecté à HelloAsso. Nathan Duhaut, chef de projet : espace d'administration, recherche globale, RGPD. Contexte, méthodes, preuves, AC et CE.">
+<link rel="icon" type="image/png" href="img/N.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">N. <span>Duhaut</span></a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html#apropos">À propos</a></li>
+      <li><a href="index.html#objectif">Objectif</a></li>
+      <li><a href="index.html#competences">Compétences</a></li>
+      <li><a href="index.html#projets" aria-current="page">Projets</a></li>
+      <li><a href="index.html#hors-ecran">Hors écran</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="actions">
+    <a class="btn sign-btn" href="docs/NATHAN_DUHAUT_CV.pdf" download>CV</a>
+  </div>
+</header>
+
+<div class="page">
+  <main id="contenu">
+    <nav class="crumbs" aria-label="Fil d'Ariane">
+      <ol><li><a href="index.html">Accueil</a></li><li><a href="index.html#projets">Projets</a></li><li aria-current="page">Pochette</li></ol>
+    </nav>
+    <header class="p-head">
+      <div class="kicker">BUT 3 · SAÉ · 2026-2027</div>
+      <h1>Pochette</h1>
+      <p class="lead">Un PGI d'association&nbsp;: des modules activables, des plateformes connectées, une base unique. J'ai été chef de projet de l'équipe, et j'ai développé l'espace d'administration, la recherche globale et le volet RGPD.</p>
+      <div class="cta"><a class="btn sign-btn" href="https://pochette.rexcorp.site/" target="_blank" rel="noopener">Voir la démo ↗</a></div>
+    </header>
+<section id="contexte" aria-labelledby="t-contexte">
+      <div class="sec-title"><div class="km">Km<b>1</b></div><h2 id="t-contexte">Contexte et contraintes</h2></div>
+      <p>La SAÉ de BUT 3 proposait trois orientations&nbsp;: une application avec de l'interopérabilité, un PGI couplé à un système, ou l'évolution d'un système d'information existant. Notre équipe a retenu les trois.</p>
+      <p>Tout part d'un constat. Une association encaisse son argent par plusieurs canaux&nbsp;: les adhésions sur HelloAsso, la soirée sur Billetweb, la buvette en espèces. Ensuite, le trésorier bénévole recopie tout à la main, dans un fichier Excel, puis dans la comptabilité, puis dans des mails envoyés un par un. C'est long, source d'erreurs, et tout repose sur une seule personne.</p>
+      <figure class="proof" id="fig-chaine">
+        <a href="img/pochette-chaine-actuelle.svg" target="_blank" rel="noopener"><img src="img/pochette-chaine-actuelle.svg" alt="Schéma : l'argent arrive par HelloAsso, Billetweb et les espèces ; le trésorier bénévole lit les mails, exporte les CSV et recopie tout trois fois, dans l'Excel des adhérents, la comptabilité et la boîte mail." width="800" height="320" loading="lazy"></a>
+        <figcaption><b>La chaîne actuelle, avant Pochette</b>Un paiement, trois saisies à la main. C'est ce système d'information que Pochette doit faire évoluer.</figcaption>
+      </figure>
+      <p><b>Notre problématique</b>&nbsp;: comment donner à une association un seul outil qui récupère automatiquement l'argent de ses plateformes et de ses saisies à la main, sans erreur ni doublon, et qu'un trésorier non comptable peut utiliser&nbsp;?</p>
+      <h3 class="sub">Les contraintes</h3>
+      <ul class="list">
+        <li><b>Plusieurs associations sur une même base</b>&nbsp;: une association ne doit jamais voir les données d'une autre.</li>
+        <li><b>Des données personnelles</b> (noms, mails, paiements d'adhérents)&nbsp;: le RGPD s'applique.</li>
+        <li><b>Des plateformes extérieures</b>&nbsp;: l'API HelloAsso (OAuth 2.0, webhooks), Billetweb, Brevo pour les mails.</li>
+        <li><b>Un utilisateur non comptable</b>&nbsp;: l'application doit parler d'argent qui entre et qui sort.</li>
+        <li><b>Quatre personnes, des sprints de deux semaines</b>, et une démo en production.</li>
+      </ul>
+    </section>
+
+    <section id="methodes" aria-labelledby="t-methodes">
+      <div class="sec-title"><div class="km">Km<b>2</b></div><h2 id="t-methodes">Méthodes</h2></div>
+      <p>Chacun est responsable d'un périmètre et le développe. Nous travaillons en <b>sprints de deux semaines</b>. Chaque tâche est une carte Trello rédigée en user story («&nbsp;En tant que…, je souhaite… afin de…&nbsp;»), avec son effort en points et sa priorité MoSCoW. Le code est sur GitLab, avec une branche par fonctionnalité&nbsp;; Notion sert à la documentation (cadrage, modélisation, charte Git).</p>
+      <div class="table-wrap"><table class="data">
+        <caption class="sr-only">Répartition des responsabilités dans l'équipe</caption>
+        <thead><tr><th scope="col">Membre</th><th scope="col">Responsabilités</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nathan Duhaut</th><td>Chef de projet, espace d'administration, recherche globale, RGPD</td></tr>
+          <tr><th scope="row">Shiven Raj Mithalal</th><td>UX/UI, charte graphique, tableau de bord, budget, clôture d'exercice, gamification</td></tr>
+          <tr><th scope="row">Adrien Elslander</th><td>Déploiement, mails automatiques, imports et exports, dépenses, cautions, échéances</td></tr>
+          <tr><th scope="row">Louka Mourrier</th><td>Socle technique, API HelloAsso, comptes, modules, connecteurs, banque</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="proof" id="fig-trello" style="margin-top:18px">
+        <a href="img/pochette-trello-sprint3.jpg" target="_blank" rel="noopener"><img src="img/pochette-trello-sprint3.jpg" alt="Tableau Trello du sprint 3 : colonnes À faire (11), En cours (8) et Fini (20). Dans Fini, des cartes à mon nom : 9.20 RGPD, mentions légales, CGU ; 1.18 Recherche globale ; 1.17 Journal d'activité ; 9.24 Droits RGPD des adhérents ; 9.25 Analyse d'impact RGPD." width="860" height="665" loading="lazy"></a>
+        <figcaption><b>Le tableau du sprint 3</b>Les cartes portent leur numéro d'épic, leur priorité (M, S, C), leur effort en points et leur responsable. Les cartes marquées ND sont les miennes&nbsp;: RGPD et CGU, recherche globale, journal d'activité, droits RGPD des adhérents, analyse d'impact.</figcaption>
+      </figure>
+      <p style="margin-top:16px">Au rendu intermédiaire du 27 novembre, le backlog comptait <b>109 cartes pour 469 points</b>&nbsp;; 74 étaient finies (283 points). Les sprints 1 et 2 étaient bouclés.</p>
+      <p class="note"><b>Une limite que j'ai retenue.</b> Trello n'a pas toujours été mis à jour au jour le jour&nbsp;: onze cartes du sprint 2 ne sont passées dans «&nbsp;Fini&nbsp;» que lors d'un grand rangement. Nos courbes d'avancement montraient donc quand Trello était mis à jour, pas quand le travail était fini. Pour la suite&nbsp;: déplacer la carte le jour même.</p>
+    </section>
+
+    <section id="resultats" aria-labelledby="t-resultats">
+      <div class="sec-title"><div class="km">Km<b>3</b></div><h2 id="t-resultats">Résultats et preuves</h2></div>
+      <p>Pochette est passé d'une passerelle HelloAsso à un <b>PGI d'association</b>&nbsp;: un noyau toujours actif (comptes, personnes, entrées et sorties, projets, connexions) et des modules que chaque association active ou non (adhérents, dons, comptabilité, imports, exports, mails, tableau de bord, banque). Le pari technique tient&nbsp;: Billetweb a été connecté sans toucher à la comptabilité ni aux mails.</p>
+      <div class="figs">
+        <figure class="proof" id="fig-accueil">
+          <a href="img/pochette-accueil.jpg" target="_blank" rel="noopener"><img src="img/pochette-accueil.jpg" alt="Écran d'accueil de Pochette pour une association de démonstration : barre latérale avec la recherche (Ctrl K), Entrées, Sorties, Projets, Personnes, Comptabilité ; au centre, la liste « Pour bien démarrer » et les tuiles adhérents actifs, dons de l'exercice, recettes du mois." width="1400" height="875" loading="lazy"></a>
+          <figcaption><b>L'accueil d'une association</b>En haut à gauche, le champ «&nbsp;Rechercher… Ctrl&nbsp;K&nbsp;» ouvre la recherche globale que j'ai développée. Le reste de l'écran montre ce que l'équipe a voulu&nbsp;: ce qu'il reste à faire et où en est l'argent, en mots de trésorier.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-pipeline">
+          <a href="img/pochette-pipeline.png" target="_blank" rel="noopener"><img src="img/pochette-pipeline.png" alt="Pipeline GitLab réussi : étape test (lint, test-api, test-api-isolation, test-web, typecheck), étape build, étape security (audit), toutes validées." width="1074" height="340" loading="lazy"></a>
+          <figcaption><b>Chaque modification passe par la CI</b>Lint, tests de l'API et du site, tests d'isolation entre associations, typage, build, audit des dépendances. Si une étape échoue, la version ne part pas en production.</figcaption>
+        </figure>
+      </div>
+      <p style="margin-top:16px"><b>Limites, dites franchement.</b> La comptabilité ne traite ni bilan ni TVA, par choix. La banque reste en bac à sable. L'application tourne sur un seul serveur, avec une sauvegarde manuelle&nbsp;: c'est le risque principal relevé dans notre analyse d'impact. Il reste à tester Pochette avec de vrais trésoriers.</p>
+    </section>
+
+    <section id="contribution" aria-labelledby="t-contribution">
+      <div class="sec-title"><div class="km">Km<b>4</b></div><h2 id="t-contribution">Ma contribution</h2></div>
+      <div class="role">
+        <div><h3>Chef de projet</h3><p>Répartir le travail, suivre l'avancement sur Trello, préparer les sprints et faire le lien avec les enseignants. C'est aussi là qu'a été la vraie difficulté du projet&nbsp;: l'équipe.</p></div>
+        <div><h3>Espace d'administration</h3><p>Pour les administrateurs de la plateforme&nbsp;: chercher et suspendre une association ou un compte, leur écrire par mail (via Brevo), consulter les journaux de l'application, traiter les signalements de bugs, voir une vue d'ensemble.</p></div>
+        <div><h3>Recherche globale</h3><p>Une palette Ctrl+K qui retrouve personnes, dons, écritures et commandes de l'association connectée, sans tenir compte des accents et en tolérant une faute de frappe, et qui y mène en un clic.</p></div>
+        <div><h3>RGPD</h3><p>Export et anonymisation d'une fiche, anonymisation automatique après trois ans sans activité, page «&nbsp;Mes données&nbsp;», pages légales et CGU, analyse d'impact (AIPD) et procédure en cas de fuite.</p></div>
+      </div>
+      <p style="margin-top:14px">J'ai aussi développé la fiche et la recherche des adhérents, la saisie manuelle des recettes payées hors HelloAsso et le refus des noms injurieux à l'inscription. Ressources mobilisées&nbsp;: la documentation de Prisma et de PostgreSQL (extensions <code>unaccent</code> et <code>pg_trgm</code>), les fiches de la CNIL sur l'AIPD et sur la notification d'une violation de données, la documentation de l'API Brevo.</p>
+    </section>
+
+    <section id="competences" aria-labelledby="t-competences">
+      <div class="sec-title"><div class="km">Km<b>5</b></div><h2 id="t-competences">AC et CE travaillés</h2></div>
+      <p>Pour chaque apprentissage critique&nbsp;: la composante essentielle qui dit <em>comment</em> je l'ai mis en œuvre, mon argument et la trace qui le prouve.</p>
+
+      <p class="comp-head">Compétence 6 · Collaborer · Manager une équipe informatique</p>
+      <article class="ac" id="ac36-04">
+        <h3><span class="code">AC36.04</span> Accompagner le management de projet informatique</h3>
+        <p class="link">J'ai accompagné le management du projet Pochette (AC36.04) <b>en inscrivant ma démarche au sein d'une équipe pluridisciplinaire</b> (CE6.01) et <b>en développant une communication efficace et collaborative</b> (CE6.04).</p>
+        <p>Comme chef de projet, je ne décidais pas seul&nbsp;: chacun portait un domaine (UX, déploiement, socle technique, administration). Mon travail a été de tenir le backlog et les tableaux de sprint, de répartir les cartes, de suivre ce qui avançait ou bloquait, et de porter la parole de l'équipe auprès des enseignants. Le burn-up et le burn-down du rapport viennent de cet outil de suivi. J'en tire aussi une leçon de méthode&nbsp;: un outil de suivi ne vaut que s'il est tenu à jour le jour même.</p>
+        <div class="meta"><span>Traces&nbsp;: <a href="#fig-trello">tableau du sprint 3</a>, <a href="#methodes">répartition et chiffres du backlog</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac36-03">
+        <h3><span class="code">AC36.03</span> Guider la conduite du changement informatique au sein d'une organisation</h3>
+        <p class="link">Pochette change la façon de travailler d'un trésorier (AC36.03)&nbsp;; j'y ai contribué <b>en accompagnant la mise en œuvre des évolutions informatiques</b> (CE6.02).</p>
+        <p>Passer d'un Excel recopié à la main à un outil automatique est un changement pour une association. Dans mes parties, je l'ai accompagné par les règles plus que par la technique&nbsp;: des CGU dont chaque version acceptée est historisée, une page «&nbsp;Mes données&nbsp;» qui explique à chacun ce que l'association garde. Mais je n'ai pas encore accompagné de vrais utilisateurs&nbsp;: les tests avec trois associations sont prévus au prochain rendu. C'est pourquoi j'estime cet AC au niveau application.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#fig-chaine">la chaîne actuelle à remplacer</a>, <a href="projet-l3-mts.html#ac36-03">L3 MTS, l'implantation d'un SI</a></span><span>Niveau estimé&nbsp;: Application</span></div>
+      </article>
+      <article class="ac todo" id="ac36-01">
+        <h3><span class="code">AC36.01</span> Organiser et partager une veille technologique et informationnelle</h3>
+        <p class="link">Organiser et partager une veille (AC36.01) <b>en développant une communication efficace et collaborative</b> (CE6.04)&nbsp;: c'est l'AC qui me manque encore.</p>
+        <p>Dans Pochette, l'étude des plateformes à connecter (pretix, Stripe, SumUp…) a été menée par un autre membre de l'équipe. Je n'ai pas organisé de veille moi-même et je n'ai donc pas de trace solide à montrer. Je veux la travailler pendant mon stage chez GSI-Concept, où suivre et partager les pratiques de l'équipe fait partie de mes missions.</p>
+        <div class="meta"><span>Trace&nbsp;: aucune pour l'instant</span><span>Niveau estimé&nbsp;: À travailler</span></div>
+      </article>
+
+      <p class="comp-head">Compétence 5 · Conduire · Projet système d'information</p>
+      <article class="ac" id="ac35-02">
+        <h3><span class="code">AC35.02</span> Savoir intégrer un projet informatique dans le système d'information d'une organisation</h3>
+        <p class="link">Pochette s'intègre dans le système d'information d'une association (AC35.02) <b>en communiquant efficacement avec les différents acteurs du projet</b> (CE5.01).</p>
+        <p>Pochette ne remplace pas les outils de l'association&nbsp;: elle s'y branche. Les paiements continuent d'arriver sur HelloAsso et Billetweb, les mails partent par Brevo, et Pochette relie le tout dans une base unique. Pour que cette intégration tienne, il a fallu se mettre d'accord entre nous sur un format commun (commande, paiement, remboursement, montants en centimes) et le défendre devant les enseignants. Comme chef de projet, je faisais ce lien.</p>
+        <div class="meta"><span>Traces&nbsp;: <a href="#fig-chaine">la chaîne à remplacer</a>, <a href="#resultats">le PGI obtenu</a>, <a href="https://pochette.rexcorp.site/" target="_blank" rel="noopener">la démo ↗</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac35-03">
+        <h3><span class="code">AC35.03</span> Savoir adapter un système d'information</h3>
+        <p class="link">Nous avons adapté le système d'information de Pochette en cours de route (AC35.03) <b>en adoptant une démarche proactive, créative et critique</b> (CE5.04).</p>
+        <p>Au sprint 2, tout tournait autour d'HelloAsso. En regardant ce que les associations utilisent vraiment, nous avons constaté qu'aucune ne met toute son activité sur une seule plateforme. L'équipe a donc revu le projet au sprint 3&nbsp;: HelloAsso devient une plateforme parmi d'autres, derrière des connecteurs. La refonte technique a été menée par Louka&nbsp;; de mon côté, j'ai participé à la décision et j'ai dû replanifier&nbsp;: le backlog a pris 126 points d'un coup le 20 novembre.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#resultats">de la passerelle au PGI</a>, <a href="#methodes">chiffres du backlog</a></span><span>Niveau estimé&nbsp;: Application</span></div>
+      </article>
+      <article class="ac" id="ac35-01">
+        <h3><span class="code">AC35.01</span> Mesurer les impacts économiques, sociétaux et technologiques d'un projet informatique</h3>
+        <p class="link">J'ai mesuré les impacts de Pochette sur la vie privée des adhérents (AC35.01) <b>en respectant les règles juridiques et les normes en vigueur</b> (CE5.02) et <b>en sensibilisant à une gestion éthique et responsable</b> (CE5.03).</p>
+        <p>J'ai rédigé l'analyse d'impact relative à la protection des données (AIPD), le registre des traitements et la procédure en cas de fuite (la CNIL est prévenue sous 72&nbsp;heures). L'analyse a fait ressortir notre risque principal&nbsp;: tout tourne sur une seule machine, chez un membre de l'équipe, donc une panne ou un vol toucherait toutes les associations à la fois. Pochette est sous-traitant de chaque association, qui reste responsable de ses adhérents. J'ai aussi fait désigner un responsable des incidents et un contact RGPD.</p>
+        <div class="meta"><span>Traces&nbsp;: <a href="#fig-trello">cartes 9.20, 9.24 et 9.25</a>, <a href="#ac24-02">code de l'anonymisation</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+
+      <p class="comp-head">Compétence 1 · Réaliser · Adapter des applications</p>
+      <article class="ac" id="ac31-01">
+        <h3><span class="code">AC31.01</span> Choisir et implémenter les architectures adaptées</h3>
+        <p class="link">Pour la recherche globale, j'ai choisi et implémenté une architecture adaptée (AC31.01) <b>en choisissant les ressources techniques appropriées</b> (CE1.06).</p>
+        <p>Il fallait retrouver une écriture par une partie de mot, sans accent et malgré une faute de frappe. Plutôt que de charger toutes les lignes et filtrer en JavaScript, j'ai laissé le travail à PostgreSQL&nbsp;: une colonne de texte normalisé, tenue à jour par un trigger quel que soit le chemin d'écriture, et un index en trigrammes. La recherche reste rapide et elle est toujours filtrée sur l'association connectée.</p>
+        <figure class="code">
+<pre tabindex="0"><code><span class="c">-- Recherche globale : texte sans accent ni majuscule des écritures, indexé en trigrammes
+-- pour trouver une partie de mot ou un mot mal tapé.</span>
+ALTER TABLE "Entry" ADD COLUMN "searchText" TEXT;
+
+<span class="c">-- Un trigger, pour que la valeur reste juste quel que soit le chemin d'écriture.</span>
+CREATE FUNCTION entry_set_search_text() RETURNS trigger LANGUAGE plpgsql AS $$
+  BEGIN
+    NEW."searchText" := lower(public.unaccent(NEW."pieceNumber" || ' ' || NEW."label"));
+    RETURN NEW;
+  END
+$$;
+CREATE TRIGGER entry_search_text BEFORE INSERT OR UPDATE ON "Entry"
+  FOR EACH ROW EXECUTE FUNCTION entry_set_search_text();
+
+CREATE INDEX "Entry_searchText_idx" ON "Entry" USING GIN ("searchText" gin_trgm_ops);</code></pre>
+          <figcaption><b>Extrait de ma migration de la recherche globale</b>Le choix est dans les commentaires&nbsp;: la base garantit elle-même la cohérence du texte cherché, et l'index GIN en trigrammes rend possible la tolérance aux fautes.</figcaption>
+        </figure>
+        <div class="meta"><span>Trace&nbsp;: le code ci-dessus, <a href="#fig-accueil">le champ Ctrl&nbsp;K</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac31-02">
+        <h3><span class="code">AC31.02</span> Faire évoluer une application existante</h3>
+        <p class="link">J'ai fait évoluer Pochette en lui ajoutant un espace d'administration (AC31.02) <b>en veillant à la qualité du code et à sa documentation</b> (CE1.04).</p>
+        <p>L'espace admin s'est greffé sur une application qui tournait déjà, sans casser l'existant. Chaque fonction est arrivée avec ses tests (recherche et suspension, refus de connexion d'un compte suspendu, purge planifiée des journaux et des signalements) et j'ai documenté ses limites. En testant, j'ai aussi corrigé des cas qu'on oublie facilement&nbsp;: interdire de désactiver le dernier administrateur de la plateforme, ne pas prévenir deux fois d'une même suspension, plafonner le nombre de destinataires d'un envoi.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#fig-pipeline">la CI qui rejoue ces tests</a>, <a href="#ac24-02">un test commenté</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac31-03">
+        <h3><span class="code">AC31.03</span> Intégrer des solutions dans un environnement de production</h3>
+        <p class="link">Mes fonctionnalités partent en production (AC31.03) <b>en veillant à la qualité du code</b> (CE1.04)&nbsp;: elles ne passent qu'après la CI.</p>
+        <p>Pochette est en ligne. Le serveur a été déployé par Adrien&nbsp;; ma part a été de rendre mon code sûr pour la production&nbsp;: exiger une API Brevo en HTTPS en production, n'envoyer un lot de mails à Brevo que s'il n'a pas été traité, et faire passer chacune de mes branches par le pipeline (lint, tests, audit) avant la fusion. J'estime cet AC au niveau application, car je n'ai pas moi-même administré le serveur.</p>
+        <div class="meta"><span>Traces&nbsp;: <a href="#fig-pipeline">pipeline GitLab</a>, <a href="https://pochette.rexcorp.site/" target="_blank" rel="noopener">la démo en production ↗</a></span><span>Niveau estimé&nbsp;: Application</span></div>
+      </article>
+
+      <p class="comp-head">Niveau 2 réinvesti · Gérer, Administrer, Optimiser</p>
+      <article class="ac" id="ac24-02">
+        <h3><span class="code">AC24.02</span> Assurer la sécurité des données (intégrité et confidentialité)</h3>
+        <p class="link">J'ai assuré la confidentialité et l'intégrité des données des adhérents (AC24.02) <b>en respectant les réglementations sur le respect de la vie privée et la protection des données personnelles</b> (CE4.01).</p>
+        <p>Le RGPD impose de pouvoir effacer une personne, la loi impose de garder la comptabilité dix ans. Mon anonymisation concilie les deux&nbsp;: elle efface le nom, le mail, le téléphone et l'adresse, mais garde montants, adhésions et écritures. Elle est atomique&nbsp;: deux demandes simultanées n'ont qu'un seul effet.</p>
+        <figure class="code">
+<pre tabindex="0"><code><span class="c">// Plus aucune donnée personnelle sur la fiche. Montants, adhésions, dons et écritures restent :
+// la comptabilité doit être gardée 10 ans. Renvoie false si la fiche est absente ou déjà anonymisée
+// (la condition anonymizedAt: null rend l'écriture atomique : deux demandes, un seul effet).</span>
+export function anonymizePerson(organizationId: string, id: number, now: Date): Promise&lt;boolean&gt; {
+  return prisma.$transaction(async (tx) =&gt; {
+    const { count } = await tx.person.updateMany({
+      where: { id, organizationId, anonymizedAt: null }, <span class="c">// toujours filtré sur l'association</span>
+      data: {
+        firstName: '', lastName: 'Anonyme', email: null, phone: null,
+        address: null, zipCode: null, city: null, birthDate: null,
+        mailingConsent: false, mailingConsentAt: null, contactEditedAt: null,
+        anonymizedAt: now,
+      },
+    });
+    if (count === 0) return false;
+    await tx.mailingSync.deleteMany({ where: { organizationId, personId: id } });
+    return true;
+  });
+}</code></pre>
+          <figcaption><b>Mon code&nbsp;: l'anonymisation d'une fiche</b>Le filtre <code>organizationId</code> empêche de toucher la fiche d'une autre association&nbsp;; la condition <code>anonymizedAt: null</code> rend l'opération sûre face aux doubles clics.</figcaption>
+        </figure>
+        <figure class="code">
+<pre tabindex="0"><code>it('ne touche pas la fiche d’une autre association (404), même avec le même email', async () =&gt; {
+  const target = await personOf(b);                  <span class="c">// une fiche de l'association B</span>
+  const res = await anonymize(adminA, target.id);    <span class="c">// un admin de A tente de l'anonymiser</span>
+  expect(res.status).toBe(404);                      <span class="c">// réponse « introuvable », comme si elle n'existait pas</span>
+  expect(await personOf(b)).toEqual(target);         <span class="c">// et la fiche de B n'a pas bougé</span>
+});</code></pre>
+          <figcaption><b>Mon test d'isolation</b>Un des tests que j'ai écrits sur une vraie base&nbsp;: il prouve qu'une association ne peut pas agir sur les données d'une autre. La CI le rejoue à chaque modification.</figcaption>
+        </figure>
+        <div class="meta"><span>Trace&nbsp;: les deux extraits ci-dessus</span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac23-03">
+        <h3><span class="code">AC23.03</span> Sécuriser les services et données d'un système</h3>
+        <p class="link">J'ai sécurisé l'espace d'administration (AC23.03) <b>en appliquant les bonnes pratiques architecturales et de sécurité</b> (CE3.03).</p>
+        <p>Le menu masque ce qui est interdit, mais c'est l'API qui refuse&nbsp;: un admin d'association suspendu ne peut plus agir, un compte suspendu ne peut plus se connecter, et le dernier administrateur de la plateforme ne peut pas être désactivé (sinon plus personne ne pourrait administrer). J'ai aussi ajouté les journaux de l'application (webhooks reçus, renouvellement du jeton HelloAsso), consultables par les administrateurs et purgés après 90&nbsp;jours, et le journal d'activité de chaque association.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#ac31-02">l'espace admin et ses tests</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac22-03">
+        <h3><span class="code">AC22.03</span> Comprendre les enjeux et moyens de sécurisation des données et du code</h3>
+        <p class="link">Dans la recherche globale, j'ai sécurisé le code qui lit la saisie de l'utilisateur (AC22.03) <b>en justifiant les choix et validant les résultats</b> (CE2.04).</p>
+        <p>Une barre de recherche reçoit n'importe quel texte. J'ai borné chaque cas&nbsp;: des expressions régulières simples, sans répétition imbriquée, pour éviter un déni de service par expression régulière (ReDoS)&nbsp;; un identifiant HelloAsso plafonné à la taille d'un entier en base&nbsp;; des motifs <code>LIKE</code> échappés. Chaque règle est couverte par des tests.</p>
+        <figure class="code">
+<pre tabindex="0"><code><span class="c">// Motifs simples, sans répétition imbriquée (pas de ReDoS). 7 chiffres avant la virgule suffisent.</span>
+const EUROS = /^\d{1,7}$/;
+const CENTS = /^\d{1,2}$/;
+
+<span class="c">// « 50 » → 5000, « 12,5 » → 1250, « 12,05 € » → 1205 (montants en centimes).</span>
+export function parseAmount(text: string): number | null {
+  const value = text.endsWith('€') ? text.slice(0, -1).trimEnd() : text;
+  const [euros = '', cents, ...rest] = value.split(/[.,]/);
+  if (rest.length &gt; 0 || !EUROS.test(euros)) return null;
+  if (cents === undefined) return Number(euros) * 100;
+  return CENTS.test(cents) ? Number(euros) * 100 + Number(cents.padEnd(2, '0')) : null;
+}</code></pre>
+          <figcaption><b>Mon code&nbsp;: lire un montant tapé dans la recherche</b>Taper «&nbsp;12,5&nbsp;» retrouve les paiements de 12,50&nbsp;€. Les commentaires justifient les choix de sécurité.</figcaption>
+        </figure>
+        <div class="meta"><span>Trace&nbsp;: l'extrait ci-dessus</span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+    </section>
+    <nav class="next" aria-label="Autres projets">
+      <a class="btn" href="index.html#projets">← Tous les projets</a>
+      <a class="btn" href="index.html#competences">Tableau des compétences</a>
+      <a class="btn sign-btn" href="projet-dolibarr.html">Module Dolibarr →</a>
+    </nav>
+  </main>
+
+  <aside class="fiche" aria-label="Fiche du projet">
+    <div class="box">
+      <h2>Fiche du projet</h2>
+      <dl>
+        <dt>Cadre</dt><dd>SAÉ de BUT 3, parcours IAMSI</dd>
+        <dt>Période</dt><dd>Depuis septembre 2026, en sprints de deux semaines</dd>
+        <dt>Équipe</dt><dd>Groupe G4&nbsp;: Nathan Duhaut, Shiven Raj Mithalal, Adrien Elslander, Louka Mourrier</dd>
+        <dt>Mon rôle</dt><dd>Chef de projet&nbsp;; espace admin, recherche globale, RGPD</dd>
+        <dt>Outils</dt><dd>TypeScript, Node.js (Express), React, PostgreSQL, Prisma, Vitest, Docker, GitLab CI, Trello, Notion</dd>
+      </dl>
+      <div class="links"><a class="btn" href="https://pochette.rexcorp.site/" target="_blank" rel="noopener">Voir la démo ↗</a></div>
+    </div>
+    <nav class="box" aria-label="Sur cette page">
+      <h2>Sur cette page</h2>
+      <ol>
+        <li><a href="#contexte">Contexte et contraintes</a></li>
+        <li><a href="#methodes">Méthodes</a></li>
+        <li><a href="#resultats">Résultats et preuves</a></li>
+        <li><a href="#contribution">Ma contribution</a></li>
+        <li><a href="#competences">AC et CE travaillés</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <footer class="page-foot">© 2026 Nathan Duhaut · Étudiant en BUT Informatique à l'IUT Montpellier-Sète · Intitulés des AC et CE&nbsp;: programme national du BUT Informatique, parcours D (IAMSI)</footer>
+</div>
+</body>
+</html>

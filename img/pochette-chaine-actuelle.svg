@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+  <!-- Diagramme d'activité à couloirs : la chaîne actuelle, un paiement = trois saisies à la main. Section 2.1. -->
+  <defs><marker id="m000" viewBox="0 0 10 8" refX="9.5" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" fill="#000"/></marker></defs>
+  <rect width="800" height="320" fill="#fff"/>
+  <rect x="5" y="5" width="790" height="305" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="5" y="5" width="790" height="30" fill="#E6E6E6" stroke="#000" stroke-width="1"/>
+  <path d="M225 5L225 310" fill="none" stroke="#000" stroke-width="1"/>
+  <path d="M575 5L575 310" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="115" y="25" font-size="13" fill="#000" text-anchor="middle" font-weight="bold">Où arrive l'argent</text>
+  <text x="400" y="25" font-size="13" fill="#000" text-anchor="middle" font-weight="bold">Qui fait le lien</text>
+  <text x="685" y="25" font-size="13" fill="#000" text-anchor="middle" font-weight="bold">Où il faut le recopier</text>
+  <rect x="262" y="60" width="135" height="230" fill="#F4F4F4" stroke="#000" stroke-width="1" rx="10"/>
+  <text x="329.5" y="139.5" font-size="12.5" fill="#000" text-anchor="middle" font-weight="bold">Trésorier</text>
+  <text x="329.5" y="155.5" font-size="12.5" fill="#000" text-anchor="middle" font-weight="bold">bénévole</text>
+  <text x="329.5" y="171.5" font-size="12.5" fill="#000" text-anchor="middle"></text>
+  <text x="329.5" y="187.5" font-size="12.5" fill="#000" text-anchor="middle">lit les mails,</text>
+  <text x="329.5" y="203.5" font-size="12.5" fill="#000" text-anchor="middle">exporte les CSV,</text>
+  <text x="329.5" y="219.5" font-size="12.5" fill="#000" text-anchor="middle">recopie tout</text>
+  <rect x="430" y="55" width="6" height="240" fill="#000"/>
+  <path d="M397 175L429 175" fill="none" stroke="#000" stroke-width="1" marker-end="url(#m000)"/>
+  <rect x="12" y="60" width="144" height="54" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="84" y="84.3" font-size="13" fill="#000" text-anchor="middle" font-weight="bold">HelloAsso</text>
+  <text x="84" y="99.8" font-size="11.5" fill="#000" text-anchor="middle">adhésions, dons</text>
+  <path d="M156 87L261 87" fill="none" stroke="#000" stroke-width="1" marker-end="url(#m000)"/>
+  <text x="191" y="80" font-size="11" fill="#000" text-anchor="middle">mail + CSV</text>
+  <rect x="468" y="69" width="82" height="36" fill="#fff" stroke="#000" stroke-width="1" rx="10"/>
+  <text x="509" y="91.5" font-size="12.5" fill="#000" text-anchor="middle" font-weight="bold">Saisie 1</text>
+  <path d="M436 87L467 87" fill="none" stroke="#000" stroke-width="1" marker-end="url(#m000)"/>
+  <path d="M550 87L592 87" fill="none" stroke="#000" stroke-width="1" marker-end="url(#m000)"/>
+  <rect x="593" y="60" width="190" height="54" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="688" y="84.3" font-size="13" fill="#000" text-anchor="middle" font-weight="bold">Excel adhérents</text>
+  <text x="688" y="99.8" font-size="11.5" fill="#000" text-anchor="middle">fichier des membres</text>
+  <rect x="12" y="148" width="144" height="54" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="84" y="172.3" font-size="13" fill="#000" text-anchor="middle" font-weight="bold">Billetweb</text>
+  <text x="84" y="187.8" font-size="11.5" fill="#000" text-anchor="middle">billetterie de la soirée</text>
+  <path d="M156 175L261 175" fill="none" stroke="#000" stroke-width="1" marker-end="url(#m000)"/>
+  <text x="191" y="168" font-size="11" fill="#000" text-anchor="middle">mail + CSV</text>
+  <rect x="468" y="157" width="82" height="36" fill="#fff" stroke="#000" stroke-width="1" rx="10"/>
+  <text x="509" y="179.5" font-size="12.5" fill="#000" text-anchor="middle" font-weight="bold">Saisie 2</text>
+  <path d="M436 175L467 175" fill="none" stroke="#000" stroke-width="1" marker-end="url(#m000)"/>
+  <path d="M550 175L592 175" fill="none" stroke="#000" stroke-width="1" marker-end="url(#m000)"/>
+  <rect x="593" y="148" width="190" height="54" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="688" y="172.3" font-size="13" fill="#000" text-anchor="middle" font-weight="bold">Comptabilité</text>
+  <text x="688" y="187.8" font-size="11.5" fill="#000" text-anchor="middle">tableur ou logiciel</text>
+  <rect x="12" y="236" width="144" height="54" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="84" y="260.3" font-size="13" fill="#000" text-anchor="middle" font-weight="bold">Espèces</text>
+  <text x="84" y="275.8" font-size="11.5" fill="#000" text-anchor="middle">buvette, caisse</text>
+  <path d="M156 263L261 263" fill="none" stroke="#000" stroke-width="1" marker-end="url(#m000)"/>
+  <text x="191" y="256" font-size="11" fill="#000" text-anchor="middle">ticket papier</text>
+  <rect x="468" y="245" width="82" height="36" fill="#fff" stroke="#000" stroke-width="1" rx="10"/>
+  <text x="509" y="267.5" font-size="12.5" fill="#000" text-anchor="middle" font-weight="bold">Saisie 3</text>
+  <path d="M436 263L467 263" fill="none" stroke="#000" stroke-width="1" marker-end="url(#m000)"/>
+  <path d="M550 263L592 263" fill="none" stroke="#000" stroke-width="1" marker-end="url(#m000)"/>
+  <rect x="593" y="236" width="190" height="54" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="688" y="260.3" font-size="13" fill="#000" text-anchor="middle" font-weight="bold">Boîte mail</text>
+  <text x="688" y="275.8" font-size="11.5" fill="#000" text-anchor="middle">accueil et relances, un par un</text>
+</svg>

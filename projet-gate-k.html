@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate K, le hub des CTF (SAÉ 4.01, BUT 2) — Nathan Duhaut</title>
+<meta name="description" content="Gate K, SAÉ 4.01 Intégration d'une application et gestion de projet : une plateforme réalisée par toute la classe pour la Fédération Française des CTF. Contexte, organisation, résultats, AC et CE.">
+<link rel="icon" type="image/png" href="img/N.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">N. <span>Duhaut</span></a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html#apropos">À propos</a></li>
+      <li><a href="index.html#objectif">Objectif</a></li>
+      <li><a href="index.html#competences">Compétences</a></li>
+      <li><a href="index.html#projets" aria-current="page">Projets</a></li>
+      <li><a href="index.html#hors-ecran">Hors écran</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="actions">
+    <a class="btn sign-btn" href="docs/NATHAN_DUHAUT_CV.pdf" download>CV</a>
+  </div>
+</header>
+
+<div class="page">
+  <main id="contenu">
+    <nav class="crumbs" aria-label="Fil d'Ariane">
+      <ol><li><a href="index.html">Accueil</a></li><li><a href="index.html#projets">Projets</a></li><li aria-current="page">Gate K</li></ol>
+    </nav>
+    <header class="p-head">
+      <div class="kicker">BUT 2 · SAÉ 4.01 · Semestre 4 · 2026</div>
+      <h1>Gate K</h1>
+      <p class="lead">Toute la classe, une vingtaine de développeurs, pour un client réel&nbsp;: la Fédération Française des CTF. Le but&nbsp;: réunir des compétitions de cybersécurité éparpillées derrière une seule porte d'entrée.</p>
+    </header>
+<section id="contexte" aria-labelledby="t-contexte">
+      <div class="sec-title"><div class="km">Km<b>1</b></div><h2 id="t-contexte">Contexte et contraintes</h2></div>
+      <p>Les CTF (Capture The Flag) sont des compétitions où l'on résout des défis de cybersécurité pour trouver un «&nbsp;flag&nbsp;». En France, la plupart tournent sur CTFd, un logiciel libre qui fonctionne en silo&nbsp;: chaque compétition a sa base et ses comptes. Le joueur doit recréer un compte à chaque événement et perd son historique&nbsp;; la fédération n'a aucune vue d'ensemble.</p>
+      <p>La Fédération Française des CTF nous a demandé un <b>hub central</b>&nbsp;: une entrée unique qui récupère les scores des compétitions, propose un classement et de la gamification, sans modifier les instances CTFd existantes.</p>
+      <ul class="list">
+        <li><b>Trois publics</b>&nbsp;: les joueurs, les organisateurs (associations, écoles) et la fédération, qui administre.</li>
+        <li><b>Ne rien casser chez les autres</b>&nbsp;: les tournois locaux doivent continuer à fonctionner seuls.</li>
+        <li><b>Une équipe de vingt</b>&nbsp;: travailler en parallèle sans se marcher dessus.</li>
+      </ul>
+    </section>
+
+    <section id="methodes" aria-labelledby="t-methodes">
+      <div class="sec-title"><div class="km">Km<b>2</b></div><h2 id="t-methodes">Organisation et méthodes</h2></div>
+      <p>La classe s'est organisée en méthode agile, avec une équipe de pilotage&nbsp;: un product owner en lien avec la fédération, un scrum master pour coordonner les pôles, et un responsable technique garant de l'architecture.</p>
+      <ul class="list">
+        <li><b>Un Kanban sur Trello</b>&nbsp;: chaque ticket portait sa user story, sa valeur client, son effort, ses critères d'acceptation et son responsable.</li>
+        <li><b>Une branche par fonctionnalité</b> et une <b>merge request relue</b> avant toute fusion.</li>
+        <li><b>Une intégration continue</b> sur GitLab qui vérifie et construit chaque version.</li>
+        <li><b>Trois niveaux de tests</b>&nbsp;: en local (dont des tests unitaires sur la vérification des signatures), sur une pré-production indépendante, puis en production sur les parcours principaux.</li>
+      </ul>
+    </section>
+
+    <section id="resultats" aria-labelledby="t-resultats">
+      <div class="sec-title"><div class="km">Km<b>3</b></div><h2 id="t-resultats">Résultats et preuves</h2></div>
+      <figure class="proof" id="fig-accueil">
+        <a href="img/gatek-accueil.jpg" target="_blank" rel="noopener"><img src="img/gatek-accueil.jpg" alt="Page d'accueil de Gate-K : « All your CTFs in one place », boutons Discover CTFs et Events, barre de recherche des CTF, menu CTF List, Challenges, Leaderboard, Teams, Events, Organizations, choix de langue FR / EN." width="1400" height="765" loading="lazy"></a>
+        <figcaption><b>La page d'accueil de Gate K</b>Toutes les compétitions au même endroit, un classement, des équipes et des événements, en français et en anglais. Le nom vient du bâtiment K de l'IUT.</figcaption>
+      </figure>
+      <div class="table-wrap"><table class="data" style="margin-top:18px">
+        <caption class="sr-only">Ce qui a été livré</caption>
+        <thead><tr><th scope="col">Brique</th><th scope="col">Ce qu'elle fait</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Le hub web</th><td>Interface et back-office en PHP, architecture MVC stricte&nbsp;; des classes abstraites communes évitent de réécrire six fois le même code pour les six tables principales.</td></tr>
+          <tr><th scope="row">HubSync</th><td>Un plugin Python installé sur chaque instance CTFd, qui remonte les scores au hub. Chaque échange est signé (HMAC) et protégé contre le rejeu.</td></tr>
+          <tr><th scope="row">Le bot Discord</th><td>En Java&nbsp;: commandes, salons privés créés à l'inscription à un tournoi, attribution des rôles.</td></tr>
+          <tr><th scope="row">La gamification</th><td>Points, succès et titres selon la progression du joueur.</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:14px"><b>Ce qui n'a pas été fait</b>&nbsp;: l'envoi des e-mails de vérification, la connexion par Google ou Discord, le paiement, la personnalisation avancée des profils.</p>
+    </section>
+
+    <section id="retenu" aria-labelledby="t-retenu">
+      <div class="sec-title"><div class="km">Km<b>4</b></div><h2 id="t-retenu">Ce que j'en retiens</h2></div>
+      <p>Ce projet a été ma première expérience d'une équipe à l'échelle d'une vraie organisation. J'y ai vu qu'à vingt, la réussite dépend autant de la communication que de la technique&nbsp;: des règles claires (une branche, une relecture, un ticket complet) protègent contre les conflits et la perte de temps. C'est une leçon que j'ai réutilisée l'année suivante comme <a href="projet-pochette.html#ac36-04">chef de projet de Pochette</a>.</p>
+    </section>
+
+    <section id="competences" aria-labelledby="t-competences">
+      <div class="sec-title"><div class="km">Km<b>5</b></div><h2 id="t-competences">AC et CE travaillés</h2></div>
+      <p>Gate K est un projet de toute la classe&nbsp;: les AC ci-dessous décrivent ce que le projet m'a fait travailler, au niveau 2 du BUT.</p>
+      <article class="ac" id="ac26-03">
+        <h3><span class="code">AC26.03</span> Mobiliser les compétences interpersonnelles pour travailler dans une équipe informatique</h3>
+        <p class="link">Travailler à vingt sur le même code (AC26.03) <b>en développant une communication efficace et collaborative</b> (CE6.04).</p>
+        <p>Dans une équipe de cette taille, on ne peut pas tout se dire à l'oral. Les tickets complets, les merge requests relues et les canaux partagés sont devenus notre langage commun. J'ai appris à rendre mon travail lisible par les autres avant de le proposer.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#methodes">l'organisation de la classe</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac23-01">
+        <h3><span class="code">AC23.01</span> Concevoir et développer des applications communicantes</h3>
+        <p class="link">Un hub qui dialogue avec des serveurs qu'il ne contrôle pas (AC23.01) <b>en sécurisant le système d'information</b> (CE3.01).</p>
+        <p>Gate K repose sur des échanges entre serveurs&nbsp;: les instances CTFd envoient leurs scores au hub. Le projet m'a fait comprendre pourquoi ces échanges doivent être authentifiés (signature HMAC) et protégés contre le rejeu, et pourquoi ces fonctions critiques méritent des tests automatisés. J'ai retrouvé le même principe dans les webhooks HelloAsso de Pochette.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#resultats">les briques livrées</a></span><span>Niveau estimé&nbsp;: Application</span></div>
+      </article>
+    </section>
+    <nav class="next" aria-label="Autres projets">
+      <a class="btn" href="projet-l3-mts.html">← L3 MTS</a>
+      <a class="btn" href="index.html#competences">Tableau des compétences</a>
+      <a class="btn sign-btn" href="projet-ctf.html">CTF Snow Bear →</a>
+    </nav>
+  </main>
+
+  <aside class="fiche" aria-label="Fiche du projet">
+    <div class="box">
+      <h2>Fiche du projet</h2>
+      <dl>
+        <dt>Cadre</dt><dd>SAÉ 4.01 «&nbsp;Intégration d'une application et gestion de projet&nbsp;»</dd>
+        <dt>Période</dt><dd>BUT 2, semestre 4</dd>
+        <dt>Client</dt><dd>Fédération Française des CTF</dd>
+        <dt>Équipe</dt><dd>Toute la classe, une vingtaine de développeurs</dd>
+        <dt>Technologies</dt><dd>PHP (MVC), MySQL, Python (plugin CTFd), Java (bot Discord), Bootstrap, Figma, GitLab CI</dd>
+      </dl>
+    </div>
+    <nav class="box" aria-label="Sur cette page">
+      <h2>Sur cette page</h2>
+      <ol>
+        <li><a href="#contexte">Contexte et contraintes</a></li>
+        <li><a href="#methodes">Organisation et méthodes</a></li>
+        <li><a href="#resultats">Résultats et preuves</a></li>
+        <li><a href="#retenu">Ce que j'en retiens</a></li>
+        <li><a href="#competences">AC et CE travaillés</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <footer class="page-foot">© 2026 Nathan Duhaut · Étudiant en BUT Informatique à l'IUT Montpellier-Sète · Intitulés des AC et CE&nbsp;: programme national du BUT Informatique, parcours D (IAMSI)</footer>
+</div>
+</body>
+</html>

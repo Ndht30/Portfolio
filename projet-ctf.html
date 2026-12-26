@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opération Snow Bear, un CTF (SAÉ S3.01, BUT 2) — Nathan Duhaut</title>
-<meta name="description" content="Opération Snow Bear, SAÉ S3.01 de BUT 2 : une compétition Capture The Flag au scénario militaire sur CTFd. Nathan Duhaut, Scrum Master et concepteur de 12 défis. AC et CE.">
+<meta name="description" content="Opération Snow Bear, SAÉ S3.01 de BUT 2 : une compétition Capture The Flag au scénario militaire sur CTFd. Nathan Duhaut, Scrum Master et concepteur de 3 défis. AC et CE.">
 <link rel="icon" type="image/png" href="img/N.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
     <header class="p-head">
       <div class="kicker">BUT 2 · SAÉ S3.01 · Semestre 3 · 2025-2026</div>
       <h1>Opération Snow Bear</h1>
-      <p class="lead">Une compétition de cybersécurité au scénario militaire&nbsp;: 26 défis sur une plateforme CTFd, conçus en équipe de quatre avec une organisation agile. J'en ai conçu 12 et j'ai été Scrum Master pendant deux sprints.</p>
+      <p class="lead">Une compétition de cybersécurité au scénario militaire&nbsp;: 26 défis sur une plateforme CTFd, conçus en équipe de quatre avec une organisation agile. J'en ai conçu trois et j'ai été Scrum Master pendant deux sprints.</p>
     </header>
 <section id="contexte" aria-labelledby="t-contexte">
       <div class="sec-title"><div class="km">Km<b>1</b></div><h2 id="t-contexte">Contexte et contraintes</h2></div>
@@ -50,6 +50,12 @@
         <li><b>Un environnement sûr</b>&nbsp;: les fichiers et binaires fournis ne doivent rien exposer d'autre que le défi.</li>
         <li><b>Quatre personnes</b>, avec des rôles agiles définis.</li>
       </ul>
+      <div class="figs">
+        <figure class="proof" id="fig-ctf-accueil">
+          <a href="img/ctf-accueil.jpg" target="_blank" rel="noopener"><img src="img/ctf-accueil.jpg" alt="Page d'accueil de la plateforme CTFd : le titre Operation Snow Bear sur fond sombre." width="1400" height="754" loading="lazy"></a>
+          <figcaption><b>L'accueil de la plateforme</b>CTFd, personnalisé aux couleurs du scénario militaire.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="methodes" aria-labelledby="t-methodes">
@@ -64,21 +70,64 @@
         </tbody>
       </table></div>
       <p style="margin-top:12px">Les tâches étaient suivies sur Trello, sprint par sprint, avec une planification, une démonstration des défis et une rétrospective pour améliorer notre fonctionnement.</p>
+      <div class="figs">
+        <figure class="proof" id="fig-ctf-trello">
+          <a href="img/ctf-trello.jpg" target="_blank" rel="noopener"><img src="img/ctf-trello.jpg" alt="Tableau Trello du CTF : colonnes Informations, Product Backlog Bonus, Sprint Backlog à faire non-technique, technique et défis, et En cours." width="1400" height="772" loading="lazy"></a>
+          <figcaption><b>Notre Trello</b>Des user stories estimées, réparties par sprint et par responsable. Les cartes marquées ND sont les miennes.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="resultats" aria-labelledby="t-resultats">
       <div class="sec-title"><div class="km">Km<b>3</b></div><h2 id="t-resultats">Résultats</h2></div>
       <p>La plateforme CTFd a été déployée sur un serveur avec <b>26 défis</b> répartis en plusieurs catégories, testés avant l'ouverture. Chaque défi est documenté&nbsp;: énoncé, indices, flag et solution rédigée (write-up).</p>
+      <div class="figs two">
+        <figure class="proof" id="fig-ctf-defis">
+          <a href="img/ctf-defis.jpg" target="_blank" rel="noopener"><img src="img/ctf-defis.jpg" alt="Liste des défis : Mission 1 Yukon avec Location Point et Déchiffrement espion, Mission 2 Sibérie avec BMP Commando, Lost Firmware et Bruteforce." width="1400" height="910" loading="lazy"></a>
+          <figcaption><b>Les défis, mission par mission</b>Chaque mission regroupe plusieurs défis et fait avancer l'enquête.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-ctf-distribution">
+          <a href="img/ctf-distribution.jpg" target="_blank" rel="noopener"><img src="img/ctf-distribution.jpg" alt="Faux site de vente de rations militaires : une grille de treize produits." width="1400" height="687" loading="lazy"></a>
+          <figcaption><b>Distribution militaire</b>Mon défi&nbsp;: un faux site marchand à attaquer, notamment par injection SQL.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-ctf-injection">
+          <a href="img/ctf-injection.jpg" target="_blank" rel="noopener"><img src="img/ctf-injection.jpg" alt="Formulaire de connexion du faux site : le login saisi est admin' --." width="1291" height="353" loading="lazy"></a>
+          <figcaption><b>L'injection SQL</b>Le login «&nbsp;admin'&nbsp;--&nbsp;» met en commentaire la vérification du mot de passe.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-ctf-injection-reussie">
+          <a href="img/ctf-injection-reussie.jpg" target="_blank" rel="noopener"><img src="img/ctf-injection-reussie.jpg" alt="Le faux site affiche « Bienvenue Administrateur ! » puis la liste des produits." width="1291" height="353" loading="lazy"></a>
+          <figcaption><b>Le défi résolu</b>Le site répond «&nbsp;Bienvenue Administrateur&nbsp;» et donne le flag (masqué).</figcaption>
+        </figure>
+        <figure class="proof" id="fig-ctf-session">
+          <a href="img/ctf-session.jpg" target="_blank" rel="noopener"><img src="img/ctf-session.jpg" alt="Outils de développement du navigateur : le cookie PHPSESSID du faux site." width="497" height="295" loading="lazy"></a>
+          <figcaption><b>Vol de session</b>Autre piège de mon faux site&nbsp;: usurper la session de l'administrateur avec son cookie.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-ctf-session-reussie">
+          <a href="img/ctf-session-reussie.jpg" target="_blank" rel="noopener"><img src="img/ctf-session-reussie.jpg" alt="Terminal : la page du faux site renvoyée avec le message « Session hijack réussie »." width="564" height="574" loading="lazy"></a>
+          <figcaption><b>La session volée</b>La requête envoyée avec le cookie ouvre la page de l'administrateur (adresse masquée).</figcaption>
+        </figure>
+        <figure class="proof" id="fig-ctf-spectrogramme">
+          <a href="img/ctf-spectrogramme.jpg" target="_blank" rel="noopener"><img src="img/ctf-spectrogramme.jpg" alt="Spectrogramme d'un fichier audio où se lit le mot ULTRASON." width="1400" height="476" loading="lazy"></a>
+          <figcaption><b>Stéganographie audio</b>Mon défi&nbsp;: le mot caché n'apparaît que dans le spectrogramme du son.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-ctf-bmp">
+          <a href="img/ctf-bmp.jpg" target="_blank" rel="noopener"><img src="img/ctf-bmp.jpg" alt="Énoncé du défi BMP Commando, 100 points, avec un fichier image à télécharger." width="515" height="728" loading="lazy"></a>
+          <figcaption><b>BMP Commando</b>Mon défi&nbsp;: un message caché dans les bits de poids faible d'une image.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-ctf-bmp-solution">
+          <a href="img/ctf-bmp-solution.jpg" target="_blank" rel="noopener"><img src="img/ctf-bmp-solution.jpg" alt="Script Python qui lit le bit de poids faible de chaque couleur de l'image, puis regroupe les bits en octets." width="380" height="440" loading="lazy"></a>
+          <figcaption><b>BMP Commando, la solution</b>Un script Python lit le dernier bit de chaque couleur et reconstitue le message.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="contribution" aria-labelledby="t-contribution">
       <div class="sec-title"><div class="km">Km<b>4</b></div><h2 id="t-contribution">Ma contribution</h2></div>
       <div class="role">
-        <div><h3>4 défis de forensics</h3><p>Extraction de métadonnées, récupération de fichiers supprimés, analyse de journaux système, reconstitution de la chronologie d'une intrusion.</p></div>
-        <div><h3>3 défis d'OSINT</h3><p>Recherche en sources ouvertes&nbsp;: sociétés écrans, géolocalisation, présence en ligne.</p></div>
-        <div><h3>3 défis de rétro-ingénierie</h3><p>Des binaires en C, du code obscurci, des secrets cachés dans un programme compilé.</p></div>
-        <div><h3>2 défis de stéganographie</h3><p>Des informations dissimulées dans des images et du son.</p></div>
-        <div><h3>Scrum Master</h3><p>Deux sprints&nbsp;: animer les cérémonies, répartir la charge, lever les blocages.</p></div>
+        <div><h3>Distribution militaire</h3><p>Un faux site marchand à attaquer&nbsp;: injection SQL, puis vol de la session de l'administrateur.</p></div>
+        <div><h3>BMP Commando</h3><p>Un message caché dans les bits de poids faible d'une image.</p></div>
+        <div><h3>Stéganographie audio</h3><p>Un mot qui n'apparaît que dans le spectrogramme d'un son.</p></div>
+        <div><h3>Scrum Master</h3><p>Deux sprints&nbsp;: animer les points quotidiens et les rétrospectives.</p></div>
         <div><h3>Plateforme</h3><p>Configuration de CTFd&nbsp;: permissions, validation des flags, suivi de la plateforme.</p></div>
       </div>
     </section>
@@ -88,20 +137,20 @@
       <article class="ac" id="ac26-03">
         <h3><span class="code">AC26.03</span> Mobiliser les compétences interpersonnelles pour travailler dans une équipe informatique</h3>
         <p class="link">Comme Scrum Master, j'ai mobilisé mes compétences interpersonnelles (AC26.03) <b>en développant une communication efficace et collaborative</b> (CE6.04).</p>
-        <p>Le rôle de Scrum Master ne donne pas d'autorité&nbsp;: il faut faire avancer l'équipe en facilitant. Pendant mes deux sprints, j'ai animé les points d'équipe, repéré qui était bloqué et réparti la charge. C'était ma première expérience d'animation d'une équipe, que j'ai ensuite prolongée comme chef de projet de <a href="projet-pochette.html#ac36-04">Pochette</a>.</p>
+        <p>Le rôle de Scrum Master ne donne pas d'autorité&nbsp;: il faut faire avancer l'équipe en facilitant. Pendant mes deux sprints, j'ai animé les points quotidiens, où chacun disait où il en était, et les rétrospectives, où l'on cherchait quoi améliorer. C'était ma première expérience d'animation d'une équipe, que j'ai ensuite prolongée comme chef de projet de <a href="projet-pochette.html#ac36-04">Pochette</a>.</p>
         <div class="meta"><span>Trace&nbsp;: <a href="#methodes">les rôles de l'équipe</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
       </article>
       <article class="ac" id="ac25-04">
         <h3><span class="code">AC25.04</span> Définir et mettre en œuvre une démarche de suivi de projet</h3>
         <p class="link">Nous avons suivi le projet par sprints (AC25.04) <b>en communiquant efficacement avec les différents acteurs du projet</b> (CE5.01).</p>
         <p>Le tableau Trello par sprint, la démonstration des défis au product owner et la rétrospective ont donné un rythme régulier au projet. La rétrospective servait à dire ce qui n'allait pas et à ajuster notre façon de travailler pour le sprint suivant.</p>
-        <div class="meta"><span>Trace&nbsp;: <a href="#methodes">l'organisation agile</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+        <div class="meta"><span>Trace&nbsp;: <a href="#fig-ctf-trello">notre Trello</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
       </article>
       <article class="ac" id="ac22-03">
         <h3><span class="code">AC22.03</span> Comprendre les enjeux et moyens de sécurisation des données et du code</h3>
         <p class="link">Concevoir une faille, c'est comprendre comment on la protège (AC22.03)&nbsp;: j'ai conçu mes défis <b>en justifiant les choix et validant les résultats</b> (CE2.04).</p>
-        <p>Pour cacher un secret dans un binaire ou des métadonnées, il faut savoir où un attaquant le cherchera. Chaque défi que j'ai conçu a été résolu de bout en bout avant d'être publié, avec les outils d'un joueur (Ghidra, Wireshark, binwalk, exiftool), pour valider qu'il avait une solution et une seule. Ces défis montrent aussi le revers&nbsp;: des métadonnées oubliées ou un fichier mal supprimé suffisent à faire fuir une information.</p>
-        <div class="meta"><span>Trace&nbsp;: <a href="#contribution">mes 12 défis</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+        <p>Pour cacher un secret dans une image ou piéger un site, il faut savoir où un attaquant cherchera. Chaque défi que j'ai conçu a été résolu de bout en bout avant d'être publié, comme le ferait un joueur, pour valider qu'il avait une solution et une seule. Ces défis montrent aussi le revers&nbsp;: une requête SQL mal protégée ou un cookie de session volé suffisent à ouvrir un site.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#fig-ctf-distribution">Distribution militaire</a>, <a href="#fig-ctf-bmp">BMP Commando</a>, <a href="#fig-ctf-spectrogramme">stéganographie audio</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
       </article>
     </section>
     <nav class="next" aria-label="Autres projets">
@@ -118,7 +167,7 @@
         <dt>Cadre</dt><dd>SAÉ S3.01, conception de défis de cybersécurité</dd>
         <dt>Période</dt><dd>BUT 2, semestre 3</dd>
         <dt>Équipe</dt><dd>4 personnes</dd>
-        <dt>Mon rôle</dt><dd>Scrum Master (2 sprints), conception de 12 défis, configuration de CTFd</dd>
+        <dt>Mon rôle</dt><dd>Scrum Master (2 sprints), conception de 3 défis, configuration de CTFd</dd>
         <dt>Outils</dt><dd>CTFd, Docker, Ghidra, Wireshark, binwalk, exiftool, Trello</dd>
       </dl>
     </div>

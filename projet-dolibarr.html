@@ -86,6 +86,24 @@
         <a href="img/dolibarr-csv.jpg" target="_blank" rel="noopener"><img src="img/dolibarr-csv.jpg" alt="Fichier mystats_factures.csv ouvert dans LibreOffice Calc : deux colonnes, la référence et le nombre de produits des six factures." width="1400" height="320" loading="lazy"></a>
         <figcaption><b>L'export CSV ouvert dans un tableur</b>Deux colonnes propres, sans HTML parasite&nbsp;: l'export est traité avant tout affichage et se termine par <code>exit</code>.</figcaption>
       </figure>
+      <div class="figs two" style="margin-top:22px">
+        <figure class="proof" id="fig-dolibarr-factures">
+          <a href="img/dolibarr-factures.jpg" target="_blank" rel="noopener"><img src="img/dolibarr-factures.jpg" alt="Page Mystats : la liste des six factures avec leur nombre de produits." width="1000" height="805" loading="lazy"></a>
+          <figcaption><b>Première étape&nbsp;: les factures</b>Le nombre de produits par facture, premier tableau du module.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-dolibarr-vardump">
+          <a href="img/dolibarr-vardump.jpg" target="_blank" rel="noopener"><img src="img/dolibarr-vardump.jpg" alt="Affichage brut d'un objet facture de Dolibarr avec var_dump." width="1000" height="985" loading="lazy"></a>
+          <figcaption><b>Comprendre les objets de Dolibarr</b>Un <code>var_dump</code> des factures, pour savoir où se trouvent les données avant de coder.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-dolibarr-code-ventes">
+          <a href="img/dolibarr-code-ventes.jpg" target="_blank" rel="noopener"><img src="img/dolibarr-code-ventes.jpg" alt="Code PHP : cumul des quantités vendues par produit, tri, top 5 et pires ventes." width="1130" height="815" loading="lazy"></a>
+          <figcaption><b>Le calcul des ventes</b>Cumul par produit, tri, puis les cinq premiers et les cinq derniers.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-dolibarr-code-export">
+          <a href="img/dolibarr-code-export.jpg" target="_blank" rel="noopener"><img src="img/dolibarr-code-export.jpg" alt="Code PHP de la fonction exporterCsv, avec ses commentaires." width="1130" height="875" loading="lazy"></a>
+          <figcaption><b>La fonction d'export CSV</b>Une seule fonction, documentée, pour tous les tableaux.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="contribution" aria-labelledby="t-contribution">
@@ -97,6 +115,7 @@
         <li><b>TCPDF était déjà fourni par Dolibarr</b>&nbsp;: rien à installer.</li>
         <li><b>Un regard critique sur mon code.</b> Le calcul est dupliqué entre la page et l'export PDF. Dans un vrai projet, je le placerais dans un fichier commun (<code>lib/mystats_stats.lib.php</code>) pour n'avoir qu'une logique à maintenir.</li>
       </ul>
+      <p class="note"><b>Le plus difficile&nbsp;: comprendre Dolibarr.</b> Avant d'écrire le module, il fallait savoir où se trouvent les données et comment le progiciel est construit. C'est surtout la documentation qui m'a débloqué.</p>
     </section>
 
     <section id="competences" aria-labelledby="t-competences">

@@ -61,6 +61,16 @@
         <li><b>Une intégration continue</b> sur GitLab qui vérifie et construit chaque version.</li>
         <li><b>Trois niveaux de tests</b>&nbsp;: en local (dont des tests unitaires sur la vérification des signatures), sur une pré-production indépendante, puis en production sur les parcours principaux.</li>
       </ul>
+      <div class="figs">
+        <figure class="proof" id="fig-gk-architecture">
+          <a href="img/gatek-architecture.jpg" target="_blank" rel="noopener"><img src="img/gatek-architecture.jpg" alt="Deux propositions d'architecture : un site web qui relie tout, ou une API séparée de l'affichage." width="965" height="564" loading="lazy"></a>
+          <figcaption><b>Deux architectures en débat</b>Première option&nbsp;: un site PHP au centre de tout. Seconde option&nbsp;: une API séparée de l'affichage. L'équipe a retenu une architecture MVC en PHP.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-gk-bdd">
+          <a href="img/gatek-bdd.jpg" target="_blank" rel="noopener"><img src="img/gatek-bdd.jpg" alt="Modèle conceptuel de données : utilisateurs, équipes, organisations, événements, CTF et challenges, avec leurs relations." width="1454" height="1246" loading="lazy"></a>
+          <figcaption><b>Le premier modèle de données</b>Joueurs, équipes, organisations, événements, compétitions et défis.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="resultats" aria-labelledby="t-resultats">
@@ -79,6 +89,24 @@
           <tr><th scope="row">La gamification</th><td>Points, succès et titres selon la progression du joueur.</td></tr>
         </tbody>
       </table></div>
+      <div class="figs two">
+        <figure class="proof" id="fig-gk-profil">
+          <a href="img/gatek-profil.jpg" target="_blank" rel="noopener"><img src="img/gatek-profil.jpg" alt="Page de profil d'un compte de test : niveau, expérience, radar de compétences par catégorie, succès débloqués, défis et événements." width="905" height="1188" loading="lazy"></a>
+          <figcaption><b>Le profil du joueur</b>Son niveau, ses compétences par catégorie, ses succès et ses compétitions, réunis au même endroit (compte de test).</figcaption>
+        </figure>
+        <figure class="proof" id="fig-gk-succes">
+          <a href="img/gatek-succes.jpg" target="_blank" rel="noopener"><img src="img/gatek-succes.jpg" alt="Liste des succès dans l'administration : nom, description, type de palier, seuil, boutons modifier et supprimer." width="1219" height="1205" loading="lazy"></a>
+          <figcaption><b>Les succès</b>L'administration règle chaque palier&nbsp;: défis réussis, expérience gagnée, participations.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-gk-discord">
+          <a href="img/gatek-discord.jpg" target="_blank" rel="noopener"><img src="img/gatek-discord.jpg" alt="Message de présentation publié par le bot K-droïde sur le serveur Discord Gate-K." width="1400" height="1066" loading="lazy"></a>
+          <figcaption><b>Le bot Discord</b>Il présente la communauté, ses règles et ses rôles.</figcaption>
+        </figure>
+        <figure class="proof" id="fig-gk-telephone">
+          <a href="img/gatek-telephone.jpg" target="_blank" rel="noopener"><img src="img/gatek-telephone.jpg" alt="Page d'accueil de Gate-K en format téléphone, avec un menu réduit." width="688" height="778" loading="lazy"></a>
+          <figcaption><b>Sur téléphone</b>La même page d'accueil, adaptée aux petits écrans.</figcaption>
+        </figure>
+      </div>
       <p style="margin-top:14px"><b>Ce qui n'a pas été fait</b>&nbsp;: l'envoi des e-mails de vérification, la connexion par Google ou Discord, le paiement, la personnalisation avancée des profils.</p>
     </section>
 
@@ -100,7 +128,7 @@
         <h3><span class="code">AC23.01</span> Concevoir et développer des applications communicantes</h3>
         <p class="link">Un hub qui dialogue avec des serveurs qu'il ne contrôle pas (AC23.01) <b>en sécurisant le système d'information</b> (CE3.01).</p>
         <p>Gate K repose sur des échanges entre serveurs&nbsp;: les instances CTFd envoient leurs scores au hub. Le projet m'a fait comprendre pourquoi ces échanges doivent être authentifiés (signature HMAC) et protégés contre le rejeu, et pourquoi ces fonctions critiques méritent des tests automatisés. J'ai retrouvé le même principe dans les webhooks HelloAsso de Pochette.</p>
-        <div class="meta"><span>Trace&nbsp;: <a href="#resultats">les briques livrées</a></span><span>Niveau estimé&nbsp;: Application</span></div>
+        <div class="meta"><span>Trace&nbsp;: <a href="#resultats">les briques livrées</a>, <a href="#fig-gk-architecture">le débat d'architecture</a></span><span>Niveau estimé&nbsp;: Application</span></div>
       </article>
     </section>
     <nav class="next" aria-label="Autres projets">

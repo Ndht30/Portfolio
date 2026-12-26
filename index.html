@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<!-- ?v=… : même numéro pour le CSS, accueil.js et l'import dans accueil.js ; à changer à chaque modification -->
+<link rel="stylesheet" href="css/site.css?v=20261226c">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
@@ -56,7 +57,7 @@
     </section>
 
     <!-- ===================== À PROPOS ===================== -->
-    <section data-step data-stop="now" id="apropos" aria-labelledby="titre-apropos">
+    <section data-step id="apropos" aria-labelledby="titre-apropos">
       <div class="sec-title"><div class="km">Km<b>0</b></div><h2 id="titre-apropos">À propos</h2></div>
       <p class="lead">J'ai 20 ans. Je me décris comme rigoureux, sérieux et curieux.</p>
       <p>Je suis en 3<sup>e</sup> année de BUT Informatique, dans le parcours <b>IAMSI</b> (Intégration d'applications et management du système d'information), en formation initiale. Cette année, je suis aussi, en parallèle et en e-learning, une <b>L3 MTS</b> (Management, Technologies et Sciences) à l'IAE Montpellier.</p>
@@ -84,30 +85,32 @@
       <p>Mon chemin&nbsp;: terminer le BUT Informatique et la L3 MTS, poursuivre en <b>master à l'IAE</b> (je n'ai pas encore choisi lequel), puis passer le <b>concours externe d'officier de gendarmerie</b>, qui demande un bac+5. Ce qui m'attire&nbsp;: servir et être utile, commander une équipe, le cadre et l'action.</p>
       <p>Pourquoi le management plutôt que l'informatique pure&nbsp;? Parce que ce qui me plaît, c'est de faire le lien entre la technique et les métiers, d'organiser et de coordonner. Le master garde aussi mes options ouvertes. Et si le concours ne passe pas du premier coup, je le repasserai&nbsp;; sinon, j'entrerai comme sous-officier.</p>
 
-      <h3 class="sub" id="frise-titre">La frise, du déclic au concours</h3>
+      <p>L'informatique me servira aussi là-bas&nbsp;: raisonner avec méthode, gérer un projet et faire le lien entre les experts techniques et le terrain.</p>
+
+      <h3 class="sub" id="frise-titre">La frise, du déclic au sommet</h3>
       <ol class="frise" aria-labelledby="frise-titre">
         <li class="done" data-stop="declic"><div class="when">En 4<sup>e</sup>, pendant le covid</div><h3>Le déclic</h3><p>En cherchant un stage de 3<sup>e</sup>, je regarde des documentaires sur les forces de l'ordre. L'envie de servir ne m'a plus quitté.</p></li>
-        <li class="done" data-stop="cadets"><div class="when">2023-2024 · Gard</div><h3>Les cadets de la gendarmerie, sorti major</h3><p>Une année pour découvrir les métiers de la gendarmerie&nbsp;: la cohésion, le cadre et l'exigence. J'en sors major de ma promotion.</p></li>
+        <li class="done" data-stop="cadets"><div class="when">2023-2024 · Gard</div><h3>Les cadets de la gendarmerie, sorti major</h3><p>Une année pour découvrir les métiers de la gendarmerie&nbsp;: la cohésion, le cadre et l'exigence. J'en sors major, grâce à ma régularité, à mes connaissances et à l'esprit d'équipe.</p><p>Le moment le plus fort&nbsp;: la cérémonie de fin de stage. Après la levée des couleurs et une démonstration de marche en peloton, j'ai reçu mon diplôme des mains du numéro deux de la gendarmerie du Gard, un lieutenant-colonel.</p></li>
         <li class="now" data-stop="now"><div class="when">2026-2027 · vous êtes ici</div><h3>BUT 3 Informatique + L3 MTS</h3><p>La double compétence&nbsp;: l'informatique à l'IUT, le management à l'IAE.</p></li>
         <li data-stop="pmg"><div class="when">Février 2027</div><h3>Préparation militaire gendarmerie (PMG)</h3><p>Puis l'engagement dans la réserve.</p></li>
         <li data-stop="stage"><div class="when">À partir du 5 avril 2027 · 16 semaines</div><h3>Stage chez GSI-Concept</h3><p>Un éditeur de logiciels pour les collectivités territoriales. Je développerai de nouvelles fonctionnalités de son logiciel Sineo, côté serveur et interface, à partir des spécifications de l'équipe produit&nbsp;: analyser les spécifications et signaler les points flous, être force de proposition, tester et corriger en recette, suivre les pratiques de l'équipe (gestion de versions, relecture de code, documentation) et présenter mes réalisations.</p></li>
         <li data-stop="master"><div class="when">Après le BUT</div><h3>Master à l'IAE</h3><p>Pour atteindre le bac+5 exigé par le concours. Le master n'est pas encore choisi.</p></li>
-        <li class="goal" data-stop="og"><div class="when">L'arrivée</div><h3>Concours externe d'officier de gendarmerie</h3><p>Objectif&nbsp;: le commandement sur le terrain.</p></li>
+        <li data-stop="og"><div class="when">Après le master</div><h3>Concours externe d'officier de gendarmerie</h3><p>Le dernier col avant le sommet.</p></li>
+        <li class="goal" data-stop="officier"><div class="when">Le sommet</div><h3>Officier de gendarmerie</h3><p>Commander une équipe sur le terrain, et servir. L'officier que je veux être donne l'exemple, écoute, décide vite quand il le faut et fait progresser les autres.</p></li>
       </ol>
 
-      <div class="draft">
-        <span class="draft-tag">Brouillon à relire</span>
-        <h3 class="sub">Mon message en une phrase</h3>
-        <blockquote><p>Je veux devenir officier de gendarmerie, en passant par un master de management à l'IAE après mon BUT Informatique et ma L3 MTS. Je sais organiser une équipe et mener un projet jusqu'au bout, comme le montrent Pochette, que j'ai piloté comme chef de projet, et ma sortie major des cadets de la gendarmerie.</p></blockquote>
+      <div class="encart">
+        <h3 class="sub">Mon message</h3>
+        <blockquote><p>Je veux devenir officier de gendarmerie pour servir, et pour être sur le terrain. Je m'y prépare avec un BUT Informatique et une L3 MTS, puis un master à l'IAE. Pochette m'a appris à mener une équipe&nbsp;: quand les retards se voyaient trop tard, j'ai redécoupé les tâches, fait des points réguliers et parlé en direct avec chacun. Le groupe a nettement mieux avancé.</p></blockquote>
       </div>
     </section>
 
     <!-- ===================== COMPÉTENCES ===================== -->
-    <section data-step data-stop="now" id="competences" aria-labelledby="titre-competences">
+    <section data-step id="competences" aria-labelledby="titre-competences">
       <div class="sec-title"><div class="km">Km<b>10</b></div><h2 id="titre-competences">Compétences</h2></div>
       <p class="lead">Mon portfolio d'apprentissage part du référentiel du BUT Informatique, parcours IAMSI.</p>
       <p>Pour chaque apprentissage critique (AC), j'indique la composante essentielle (CE) qui précise comment je l'ai mis en œuvre, le projet où se trouve la trace et le niveau que j'estime avoir atteint. Chaque lien mène directement à l'argumentation et à la preuve dans la page du projet. Les intitulés sont ceux du programme national.</p>
-      <p class="muted">Niveaux estimés&nbsp;: <b>Application</b> (je l'ai fait avec un cadre ou de l'aide), <b>Maîtrise</b> (je le fais seul et je sais justifier mes choix), <b>Expertise</b> (je peux l'expliquer et le transmettre). <b>À travailler</b>&nbsp;: pas encore de trace solide.</p>
+      <p class="muted">Niveaux estimés&nbsp;: <b>Application</b> (je l'ai fait avec un cadre ou de l'aide), <b>Maîtrise</b> (je le fais seul et je sais justifier mes choix), <b>Expertise</b> (je peux l'expliquer et le transmettre).</p>
 
       <h3 class="sub">BUT 3 · les compétences de niveau 3 du parcours IAMSI</h3>
 
@@ -135,7 +138,7 @@
         <caption>Compétence 6 · Collaborer — Manager une équipe informatique</caption>
         <thead><tr><th scope="col">Apprentissage critique</th><th scope="col">Composante essentielle associée</th><th scope="col">Trace</th><th scope="col">Niveau estimé</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><span class="code">AC36.01</span> Organiser et partager une veille technologique et informationnelle</th><td><b>CE6.04</b> en développant une communication efficace et collaborative</td><td><a href="projet-pochette.html#ac36-01">Pochette&nbsp;: ce qui manque encore</a></td><td>À travailler</td></tr>
+          <tr><th scope="row"><span class="code">AC36.01</span> Organiser et partager une veille technologique et informationnelle</th><td><b>CE6.04</b> en développant une communication efficace et collaborative</td><td><a href="veille.html#ac36-01">Veille R5.03&nbsp;: publications sur le forum du groupe</a></td><td>Application</td></tr>
           <tr><th scope="row"><span class="code">AC36.02</span> Identifier les enjeux de l'économie de l'innovation numérique</th><td><b>CE6.02</b> en accompagnant la mise en œuvre des évolutions informatiques</td><td><a href="projet-l3-mts.html#ac36-02">L3 MTS&nbsp;: économie, marketing, PGI</a></td><td>Application</td></tr>
           <tr><th scope="row"><span class="code">AC36.03</span> Guider la conduite du changement informatique au sein d'une organisation</th><td><b>CE6.02</b> en accompagnant la mise en œuvre des évolutions informatiques</td><td><a href="projet-l3-mts.html#ac36-03">L3 MTS&nbsp;: l'implantation d'un SI</a><br><a href="projet-pochette.html#ac36-03">Pochette&nbsp;: le changement pour le trésorier</a></td><td>Application</td></tr>
           <tr><th scope="row"><span class="code">AC36.04</span> Accompagner le management de projet informatique</th><td><b>CE6.01</b> en inscrivant sa démarche au sein d'une équipe pluridisciplinaire<br><b>CE6.04</b> en développant une communication efficace et collaborative</td><td><a href="projet-pochette.html#ac36-04">Pochette&nbsp;: chef de projet</a><br><a href="projet-ctf.html#ac26-03">CTF Snow Bear&nbsp;: Scrum Master (BUT 2)</a></td><td>Maîtrise</td></tr>
@@ -158,20 +161,20 @@
         </tbody>
       </table>
 
-      <div class="draft" id="bilan">
-        <span class="draft-tag">Brouillon à réécrire avec mes mots</span>
+      <div class="encart" id="bilan">
         <h3 class="sub">Mon bilan du semestre 5</h3>
-        <p><b>Ai-je atteint les objectifs&nbsp;?</b> En grande partie pour les compétences Réaliser et Conduire. Pour Collaborer, l'accompagnement du management de projet (AC36.04) est acquis grâce à Pochette, mais il me reste à organiser une vraie veille partagée (AC36.01) et à accompagner un changement auprès de vrais utilisateurs (AC36.03)&nbsp;: c'est ce que je veux travailler pendant le stage.</p>
-        <p><b>Ce que j'ai mis en pratique.</b> Le suivi de projet agile (sprints, backlog, burn-up), le RGPD et la sécurité des données, l'extension d'un progiciel existant.</p>
-        <p><b>La difficulté.</b> L'équipe&nbsp;: répartir le travail entre quatre personnes, suivre l'avancement et faire le lien avec les enseignants.</p>
+        <p><b>Ai-je atteint les objectifs&nbsp;?</b> En grande partie, pour Réaliser, Conduire et Collaborer. Mon rôle de chef de projet sur Pochette m'a surtout fait progresser sur l'accompagnement du management de projet (AC36.04), et j'ai partagé <a href="veille.html">une veille</a> avec mon groupe (AC36.01). Il me reste à accompagner un changement auprès de vrais utilisateurs (AC36.03), ce que je veux travailler en stage.</p>
+        <p><b>Ce que je sais mieux faire qu'en septembre.</b> Étendre un progiciel existant, avec mon module Dolibarr, et comprendre la gestion d'une organisation, grâce à la L3 MTS.</p>
+        <p><b>La difficulté.</b> Répartir le travail et suivre l'avancement de Pochette. Les tâches étaient parfois floues, le Trello n'était pas à jour et on voyait les retards trop tard. J'ai mis en place des points réguliers, redécoupé les tâches, parlé en direct avec les personnes concernées et repris une partie du travail. Ça a nettement mieux marché.</p>
+        <p><b>Ce que je ferais autrement.</b> Cadrer les rôles dès le premier jour et suivre l'avancement plus souvent.</p>
         <p><b>Ce qui m'a plu.</b> Le rendu final de Pochette&nbsp;: un service qui peut vraiment servir à des associations.</p>
-        <p><b>Ce qui m'a paru plus difficile.</b> Mener de front le BUT et la L3 MTS&nbsp;: exigeant, mais gérable.</p>
+        <p><b>Ce qui m'a paru plus difficile.</b> Mener de front le BUT et la L3 MTS. J'ai travaillé la L3 le soir et le week-end, en donnant la priorité à l'échéance la plus proche, et j'ai fait moins de vélo. Exigeant, mais gérable.</p>
         <p><b>Comment la formation a fait évoluer mon projet.</b> Le parcours IAMSI et la L3 m'ont montré que ma place est entre la technique et l'organisation. C'est ce qui m'oriente vers un master de management avant le concours d'officier.</p>
       </div>
     </section>
 
     <!-- ===================== PROJETS ===================== -->
-    <section data-step data-stop="now" id="projets" aria-labelledby="titre-projets">
+    <section data-step id="projets" aria-labelledby="titre-projets">
       <div class="sec-title"><div class="km">Km<b>15</b></div><h2 id="titre-projets">Projets</h2></div>
       <p>Six projets, du plus récent au plus ancien. Chaque page présente le contexte et les contraintes, les méthodes, les résultats avec des preuves commentées, ma contribution personnelle et les AC et CE travaillés.</p>
 
@@ -181,7 +184,7 @@
           <span class="n" aria-hidden="true">1</span>
           <h3><a href="projet-pochette.html">Pochette, un PGI d'association</a></h3>
           <div class="meta">SAÉ BUT 3 · Équipe de 4 · Chef de projet</div>
-          <p>Un seul outil pour récupérer l'argent d'une association (HelloAsso, Billetweb, saisies à la main) et tenir sa comptabilité et son fichier d'adhérents sans ressaisie. Mes parties&nbsp;: l'espace d'administration, la recherche globale et le RGPD.</p>
+          <p>Un seul outil pour récupérer l'argent d'une association (HelloAsso, Billetweb, saisies à la main) et tenir sa comptabilité et son fichier d'adhérents sans ressaisie. Mes parties&nbsp;: l'API de l'espace d'administration, la recherche globale et le RGPD.</p>
           <div class="extra"><a class="btn" href="https://pochette.rexcorp.site/" target="_blank" rel="noopener">Démo en ligne ↗</a></div>
         </article>
         <article class="proj">
@@ -210,7 +213,7 @@
           <span class="n" aria-hidden="true">5</span>
           <h3><a href="projet-ctf.html">Opération Snow Bear, un CTF</a></h3>
           <div class="meta">SAÉ S3.01 · Équipe de 4 · Scrum Master</div>
-          <p>Une compétition de cybersécurité au scénario militaire, sur CTFd&nbsp;: 26 défis, dont 12 que j'ai conçus.</p>
+          <p>Une compétition de cybersécurité au scénario militaire, sur CTFd&nbsp;: 26 défis, dont trois que j'ai conçus.</p>
         </article>
       </div>
 
@@ -226,7 +229,7 @@
     </section>
 
     <!-- ===================== HORS ÉCRAN ===================== -->
-    <section data-step data-stop="pmg" id="hors-ecran" aria-labelledby="titre-hors">
+    <section data-step id="hors-ecran" aria-labelledby="titre-hors">
       <div class="sec-title"><div class="km">Km<b>20</b></div><h2 id="titre-hors">Hors écran</h2></div>
       <p class="lead">Quand je ne suis pas devant un écran, je suis souvent sur un vélo.</p>
       <p>Je cours au <b>Vélo Club Mont-Aigoual Pays Viganais</b>, en VTT et en cyclo-cross, en compétition régionale et nationale, avec de l'entraînement sur route.</p>
@@ -273,6 +276,6 @@
   </aside>
 </div>
 
-<script type="module" src="js/accueil.js"></script>
+<script type="module" src="js/accueil.js?v=20261226c"></script>
 </body>
 </html>

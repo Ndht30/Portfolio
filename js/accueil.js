@@ -2,7 +2,7 @@
 // Le tracé est le parcours « objectif officier » ; ses étapes sont celles de la frise.
 // Chaque bloc marqué data-step (et chaque étape de la frise, data-stop) dit où regarder.
 // ?v=… : même numéro ici et dans index.html, à changer à chaque modification (sinon le navigateur garde l'ancien fichier).
-import { createTopoMap, scrollProgress } from './topo-map.js?v=20261226h';
+import { createTopoMap, scrollProgress } from './topo-map.js?v=20261226g';
 
 const stops = [
   { key: 'declic',   t: 0.00, label: 'Le déclic',    sub: 'en 4e' },

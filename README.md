@@ -10,6 +10,7 @@ Site statique en HTML, CSS et JavaScript, sans framework ni étape de build.
 ```
 index.html                    Accueil (à propos, objectif, compétences AC/CE, projets, contact)
 projet-*.html                 Pages de détail des six projets
+stage-schneider.html          Stage de BUT 2 chez Schneider Electric
 veille.html                   Veille technologique partagée (AC36.01)
 css/site.css                  Styles de tout le site
 js/accueil.js                 Accueil : étapes du parcours et suivi de la lecture

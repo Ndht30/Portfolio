@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage chez Schneider Electric (BUT 2) — Nathan Duhaut</title>
+<meta name="description" content="Stage de BUT 2 à l'usine Schneider Electric d'Alès : une passerelle Python entre les caméras de contrôle et le logiciel qualité, et des écrans e-ink en atelier. AC et CE.">
+<link rel="icon" type="image/png" href="img/N.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">N. <span>Duhaut</span></a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html#apropos">À propos</a></li>
+      <li><a href="index.html#objectif">Objectif</a></li>
+      <li><a href="index.html#competences">Compétences</a></li>
+      <li><a href="index.html#projets" aria-current="page">Projets</a></li>
+      <li><a href="index.html#hors-ecran">Hors écran</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="actions">
+    <a class="btn sign-btn" href="docs/NATHAN_DUHAUT_CV.pdf" download>CV</a>
+  </div>
+</header>
+
+<div class="page">
+  <main id="contenu">
+    <nav class="crumbs" aria-label="Fil d'Ariane">
+      <ol><li><a href="index.html">Accueil</a></li><li><a href="index.html#projets">Projets</a></li><li aria-current="page">Stage Schneider Electric</li></ol>
+    </nav>
+    <header class="p-head">
+      <div class="kicker">BUT 2 · Stage · 13 avril – 5 juin 2026</div>
+      <h1>Stage chez Schneider Electric</h1>
+      <p class="lead">Faire dialoguer les machines d'une usine et son logiciel qualité&nbsp;: une passerelle qui transmet les mesures toute seule, et des écrans à encre électronique pour ne plus se tromper de référence.</p>
+    </header>
+    <section id="contexte" aria-labelledby="t-contexte">
+      <div class="sec-title"><div class="km">Km<b>1</b></div><h2 id="t-contexte">Contexte et contraintes</h2></div>
+      <p>L'usine d'Alès fabrique des disjoncteurs en grande série. Des caméras y mesurent les pièces, mais leurs résultats restaient dans des fichiers que personne ne récupérait automatiquement&nbsp;: ils n'arrivaient pas dans le logiciel qualité, et il manquait souvent le numéro de lot.</p>
+      <p>J'ai travaillé dans un service de quatre personnes, qui fait le pont entre la production et l'informatique.</p>
+      <ul class="list">
+        <li><b>Des systèmes qui ne se parlent pas</b>&nbsp;: machines, caméras, écrans et logiciel qualité ont chacun leur format.</li>
+        <li><b>Un milieu industriel</b>&nbsp;: réseau très protégé, droits limités, et un programme qui doit tourner seul, sans interface.</li>
+        <li><b>Des technologies à découvrir</b>&nbsp;: PowerShell, les services Windows et le protocole industriel OPC-UA.</li>
+      </ul>
+      <div class="figs two">
+      <figure class="proof" id="fig-stage-camera">
+        <a href="img/stage-camera.webp" target="_blank" rel="noopener"><img src="img/stage-camera.webp" alt="Machine de mesure Keyence sur un poste de contrôle de l'atelier : un écran au-dessus d'un plateau vitré, avec un bouton Measure." width="1000" height="1206" loading="lazy"></a>
+        <figcaption><b>Le poste de contrôle</b>La caméra Keyence que l'opérateur utilise dans l'atelier. Il pose les pièces sur le plateau et lance la mesure.</figcaption>
+      </figure>
+      <figure class="proof" id="fig-stage-mesure">
+        <a href="img/stage-mesure.webp" target="_blank" rel="noopener"><img src="img/stage-mesure.webp" alt="Écran du logiciel de mesure : cinq pièces métalliques détectées, et à droite un champ Numéro de lot vide." width="1400" height="1050" loading="lazy"></a>
+        <figcaption><b>Le point de départ du problème</b>Cinq pièces sont repérées en une fois. À droite, le champ «&nbsp;Numéro de lot&nbsp;» est vide&nbsp;: c'est l'information qui manquait ensuite.</figcaption>
+      </figure>
+      </div>
+      <p class="muted" style="margin-top:12px">Par discrétion envers l'entreprise, les références de production sont masquées sur les images.</p>
+    </section>
+
+    <section id="methodes" aria-labelledby="t-methodes">
+      <div class="sec-title"><div class="km">Km<b>2</b></div><h2 id="t-methodes">Méthode</h2></div>
+      <p>Pas de sprints ici&nbsp;: j'ai planifié le stage avec un diagramme de Gantt et un réseau PERT, et j'ai fait valider les étapes au fil de l'eau par mon tuteur, qui travaillait dans le même bureau. Le responsable qualité, client interne du projet, vérifiait que la solution répondait à son besoin.</p>
+      <ul class="list">
+        <li><b>S'adapter</b>&nbsp;: bloqué la première semaine sur les bibliothèques OPC-UA, j'ai avancé sur l'analyse de la partie Python en attendant.</li>
+        <li><b>Chercher d'abord seul</b>, et demander de l'aide à mon tuteur en dernier recours.</li>
+        <li><b>Garder une trace</b>&nbsp;: le service n'utilisait pas Git, donc j'ai conservé des versions datées de mes scripts et documenté chaque avancée.</li>
+      </ul>
+      <div class="figs">
+      <figure class="proof" id="fig-stage-gantt">
+        <a href="img/stage-gantt.webp" target="_blank" rel="noopener"><img src="img/stage-gantt.webp" alt="Diagramme de Gantt du stage, du 13 avril au début juin 2026, en six phases : accueil, recherche, affichage PowerShell, passerelle Python, déploiement, documentation." width="1134" height="632" loading="lazy"></a>
+        <figcaption><b>Mon diagramme de Gantt</b>Six phases, de la découverte de l'usine à la documentation. L'analyse de la partie Python commence avant la fin de l'étude d'OPC-UA&nbsp;: c'est mon adaptation au blocage du début.</figcaption>
+      </figure>
+      <figure class="proof" id="fig-stage-pert">
+        <a href="img/stage-pert.webp" target="_blank" rel="noopener"><img src="img/stage-pert.webp" alt="Réseau PERT du stage : les tâches A à M reliées par leurs dépendances, avec leurs durées en jours." width="999" height="361" loading="lazy"></a>
+        <figcaption><b>Mon réseau PERT</b>Il montre la chaîne de tâches la plus longue&nbsp;: elle passe par l'affichage sur les écrans e-ink, à valider avant l'installation pilote.</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section id="resultats" aria-labelledby="t-resultats">
+      <div class="sec-title"><div class="km">Km<b>3</b></div><h2 id="t-resultats">Résultats</h2></div>
+      <div class="figs">
+      <figure class="proof" id="fig-stage-flux">
+        <a href="img/stage-flux.svg" target="_blank" rel="noopener"><img src="img/stage-flux.svg" alt="Schéma en deux temps. Les machines donnent la référence en cours à un service PowerShell, qui l'affiche sur un écran e-ink ; l'opérateur scanne son code-barres. La caméra produit un fichier CSV, que la passerelle Python contrôle et convertit pour le logiciel qualité." width="1100" height="460" loading="lazy"></a>
+        <figcaption><b>Le trajet d'une mesure</b>Un schéma simplifié, refait pour ce portfolio. En jaune, les deux services que j'ai développés.</figcaption>
+      </figure>
+      <figure class="proof" id="fig-stage-eink">
+        <a href="img/stage-eink.webp" target="_blank" rel="noopener"><img src="img/stage-eink.webp" alt="Écran à encre électronique de l'atelier, avec quatre cases, une par machine, contenant chacune un code-barres. Les références sont masquées." width="1400" height="1050" loading="lazy"></a>
+        <figcaption><b>L'écran e-ink dans l'atelier</b>Une case par machine, avec la référence en cours et son code-barres à scanner. Les références et les codes sont masqués.</figcaption>
+      </figure>
+      </div>
+      <p style="margin-top:16px"><b>Le résultat.</b> Le responsable qualité a validé la solution sur l'îlot de test. Les mesures arrivent sans ressaisie, avec leur numéro de lot, et les retours des opérateurs ont été très positifs pendant les démonstrations.</p>
+      <h3 class="sub">Deux problèmes que j'ai résolus</h3>
+      <p><b>Des données qui disparaissaient.</b> Aux premiers tests, les fichiers étaient supprimés, mais rien n'arrivait dans le logiciel qualité. Les journaux m'ont donné deux causes&nbsp;: des décimales à la française (4,3 au lieu de 4.3) et des numéros de lot oubliés. Le programme corrige maintenant les décimales et met de côté les fichiers incomplets au lieu de les effacer.</p>
+      <div class="figs">
+      <figure class="proof" id="fig-stage-code">
+        <a href="img/stage-code.webp" target="_blank" rel="noopener"><img src="img/stage-code.webp" alt="Extrait de code Python : les virgules sont remplacées par des points, puis le fichier est archivé en cas de succès ou isolé en cas d'échec." width="1380" height="528" loading="lazy"></a>
+        <figcaption><b>Les deux corrections dans le code</b>En haut, la virgule devient un point. En bas, un fichier traité est archivé et un fichier sans numéro de lot est mis de côté.</figcaption>
+      </figure>
+      </div>
+      <p style="margin-top:16px"><b>Des coupures de réseau.</b> Elles faisaient planter le service. J'ai ajouté une copie locale de la table de correspondance et une file d'attente&nbsp;: trois essais d'envoi, puis une pause d'une heure, sans bloquer le traitement des mesures.</p>
+    </section>
+
+    <section id="contribution" aria-labelledby="t-contribution">
+      <div class="sec-title"><div class="km">Km<b>4</b></div><h2 id="t-contribution">Ma contribution</h2></div>
+      <div class="role">
+        <div><h3>La passerelle Python</h3><p>Surveiller les fichiers des caméras, les contrôler, les nettoyer avec pandas et les convertir pour le logiciel qualité.</p></div>
+        <div><h3>Les écrans e-ink</h3><p>Un service PowerShell qui lit la référence en cours et l'affiche avec son code-barres.</p></div>
+        <div><h3>Une initiative</h3><p>J'ai proposé un fichier de configuration&nbsp;: le service peut changer un réglage sans toucher au code.</p></div>
+      </div>
+      <p style="margin-top:14px">J'ai aussi aidé mon tuteur à paramétrer les écrans dans l'atelier, rédigé la documentation et observé l'intégration d'une nouvelle machine au réseau de l'usine.</p>
+    </section>
+
+    <section id="competences" aria-labelledby="t-competences">
+      <div class="sec-title"><div class="km">Km<b>5</b></div><h2 id="t-competences">AC et CE travaillés</h2></div>
+      <article class="ac" id="ac25-01">
+        <h3><span class="code">AC25.01</span> Identifier les processus présents dans une organisation en vue d'améliorer les systèmes d'information</h3>
+        <p class="link">J'ai analysé le trajet des mesures avant de l'automatiser (AC25.01) <b>en communiquant efficacement avec les différents acteurs du projet</b> (CE5.01).</p>
+        <p>J'ai d'abord décrit l'existant&nbsp;: où naît la mesure, où elle s'arrête, ce qui manque. Cela a montré que convertir les fichiers ne suffisait pas&nbsp;: il manquait des informations de traçabilité, comme le numéro de lot. Le scan du code-barres répond à ce manque, et des réunions avec le responsable qualité ont validé la solution.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#fig-stage-mesure">le numéro de lot manquant</a>, <a href="#fig-stage-flux">le trajet d'une mesure</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac24-04">
+        <h3><span class="code">AC24.04</span> Manipuler des données hétérogènes</h3>
+        <p class="link">J'ai converti les fichiers des caméras pour le logiciel qualité (AC24.04) <b>en assurant la cohérence et la qualité</b> (CE4.05).</p>
+        <p>Les deux formats n'ont ni les mêmes colonnes, ni les mêmes décimales. Une table de correspondance fait la traduction, et chaque fichier est contrôlé avant d'être envoyé. Un fichier incomplet est isolé pour être vérifié, au lieu d'être envoyé ou supprimé.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#fig-stage-code">l'extrait de code</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac23-01">
+        <h3><span class="code">AC23.01</span> Concevoir et développer des applications communicantes</h3>
+        <p class="link">J'ai fait communiquer machines, écrans et logiciel qualité (AC23.01) <b>en assurant la continuité d'activité</b> (CE3.04).</p>
+        <p>Dans une usine, le réseau peut couper, mais la production continue. Mon programme garde donc les fichiers en local et les renvoie plus tard. Les deux services tournent en arrière-plan et redémarrent seuls après une panne.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#resultats">les coupures de réseau</a>, <a href="#fig-stage-eink">l'écran e-ink</a>, <a href="#fig-stage-flux">le schéma</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac21-03">
+        <h3><span class="code">AC21.03</span> Adopter de bonnes pratiques de conception et de programmation</h3>
+        <p class="link">J'ai pensé le programme pour ceux qui le reprendront (AC21.03) <b>en veillant à la qualité du code et à sa documentation</b> (CE1.04).</p>
+        <p>Les réglages sont dans un fichier à part, chaque événement est noté dans un journal et une documentation technique accompagne le code. Le but&nbsp;: que d'autres puissent reprendre le projet après mon stage.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#contribution">ma contribution</a></span><span>Niveau estimé&nbsp;: Maîtrise</span></div>
+      </article>
+      <article class="ac" id="ac26-02">
+        <h3><span class="code">AC26.02</span> Appliquer une démarche pour intégrer une équipe informatique au sein d'une organisation</h3>
+        <p class="link">J'ai trouvé ma place entre l'informatique et l'atelier (AC26.02) <b>en inscrivant ma démarche au sein d'une équipe pluridisciplinaire</b> (CE6.01).</p>
+        <p>Découverte de l'usine et formation à la sécurité d'abord, puis échanges quotidiens avec mon tuteur et points avec le responsable qualité. Les démonstrations sur la ligne m'ont permis d'avoir le retour des opérateurs, qui ont tout de suite vu le risque d'erreur baisser.</p>
+        <div class="meta"><span>Trace&nbsp;: <a href="#methodes">ma méthode</a></span><span>Niveau estimé&nbsp;: Application</span></div>
+      </article>
+    </section>
+    <nav class="next" aria-label="Autres projets">
+      <a class="btn" href="projet-l3-mts.html">← L3 MTS</a>
+      <a class="btn" href="index.html#competences">Tableau des compétences</a>
+      <a class="btn sign-btn" href="projet-gate-k.html">Gate K →</a>
+    </nav>
+  </main>
+
+  <aside class="fiche" aria-label="Fiche du stage">
+    <div class="box">
+      <h2>Fiche du stage</h2>
+      <dl>
+        <dt>Entreprise</dt><dd>Schneider Electric, usine d'Alès (Gard)</dd>
+        <dt>Période</dt><dd>13 avril – 5 juin 2026, 8 semaines</dd>
+        <dt>Équipe</dt><dd>Service méthodes et systèmes d'information, 4 personnes</dd>
+        <dt>Mission</dt><dd>Passerelle qualité et écrans e-ink</dd>
+        <dt>Technologies</dt><dd>Python (pandas), PowerShell, OPC-UA, services Windows</dd>
+      </dl>
+    </div>
+    <nav class="box" aria-label="Sur cette page">
+      <h2>Sur cette page</h2>
+      <ol>
+        <li><a href="#contexte">Contexte et contraintes</a></li>
+        <li><a href="#methodes">Méthode</a></li>
+        <li><a href="#resultats">Résultats</a></li>
+        <li><a href="#contribution">Ma contribution</a></li>
+        <li><a href="#competences">AC et CE travaillés</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <footer class="page-foot">© 2026 Nathan Duhaut · Étudiant en BUT Informatique à l'IUT Montpellier-Sète · Intitulés des AC et CE&nbsp;: programme national du BUT Informatique, parcours D (IAMSI)</footer>
+</div>
+</body>
+</html>

@@ -106,12 +106,6 @@ footer.foot p + p{margin-top:4px}
   .toc a span:last-child{display:none}
 }
 
-/* ---------- fiches d'identité ---------- */
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1.5px solid var(--ink);background:var(--card);margin-top:18px}
-.facts div{padding:10px 12px;border-right:1px solid rgba(29,29,27,.25);border-bottom:1px solid rgba(29,29,27,.25)}
-.facts dt{font-family:var(--cond);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--brown)}
-.facts dd{font-weight:500}
-
 /* ---------- encarts : message et bilan ---------- */
 .encart{border:1px solid var(--ink-2);background:var(--card);padding:16px 18px 14px;margin-top:20px}
 .encart blockquote{font-size:18px;font-weight:500}
@@ -130,14 +124,21 @@ footer.foot p + p{margin-top:4px}
 .frise h3{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:21px;line-height:1.15}
 .frise p{margin-top:2px}
 
-/* ---------- parcours (formation) ---------- */
-.timeline{list-style:none;position:relative}
-.timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;border-left:2.5px dashed var(--ink-2)}
-.timeline li{position:relative;padding:0 0 16px 34px}
-.timeline li::before{content:"";position:absolute;left:0;top:4px;width:19px;height:19px;border-radius:50%;background:var(--card);border:3px solid var(--ink-2)}
-.timeline li.now::before{background:var(--green);border-color:var(--green)}
-.timeline h4{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:19px;line-height:1.15}
-.timeline .when{font-family:var(--cond);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--brown)}
+/* ---------- à propos : années ---------- */
+.annees{list-style:none;margin-top:12px;border-top:1.5px solid var(--ink)}
+.annees li{display:grid;grid-template-columns:120px 1fr;gap:0 18px;padding:14px 0;border-bottom:1px solid rgba(29,29,27,.25)}
+.annees .when{font-family:var(--cond);font-weight:800;font-size:21px;line-height:1.15;color:var(--brown)}
+.annees .when span{display:table;margin-top:5px;background:var(--green);color:#fff;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px}
+.annees h4{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:21px;line-height:1.15}
+.annees p{margin-top:3px}
+.annees .liens{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.annees .liens a{background:var(--card);border:1.5px solid var(--ink);padding:3px 11px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
+.annees .liens a:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:560px){
+  .annees li{grid-template-columns:1fr}
+  .annees .when{display:flex;align-items:center;gap:10px;font-size:18px}
+  .annees .when span{margin-top:0}
+}
 
 /* ---------- cartes projets ---------- */
 .projects{display:grid;gap:16px;margin-top:16px}

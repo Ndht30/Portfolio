@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- ?v=… : même numéro pour le CSS, accueil.js et l'import dans accueil.js ; à changer à chaque modification -->
-<link rel="stylesheet" href="css/site.css?v=20261226h">
+<link rel="stylesheet" href="css/site.css?v=20261226g">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
@@ -50,7 +50,7 @@
         <li><a href="#apropos"><small>km 0</small>À propos<span>Qui je suis, ma formation</span></a></li>
         <li><a href="#objectif"><small>km 5</small>Objectif officier<span>Mon projet après le BUT</span></a></li>
         <li><a href="#competences"><small>km 10</small>Compétences<span>AC, CE et traces, en un tableau</span></a></li>
-        <li><a href="#projets"><small>km 15</small>Projets<span>6 projets détaillés</span></a></li>
+        <li><a href="#projets"><small>km 15</small>Projets<span>6 projets et un stage</span></a></li>
         <li><a href="#hors-ecran"><small>km 20</small>Hors écran<span>Vélo, club, jobs</span></a></li>
         <li><a href="#contact"><small>km 25</small>Contact<span>E-mail, CV, GitHub, LinkedIn</span></a></li>
       </ul>
@@ -59,22 +59,19 @@
     <!-- ===================== À PROPOS ===================== -->
     <section data-step id="apropos" aria-labelledby="titre-apropos">
       <div class="sec-title"><div class="km">Km<b>0</b></div><h2 id="titre-apropos">À propos</h2></div>
-      <p class="lead">J'ai 20 ans. Je me décris comme rigoureux, sérieux et curieux.</p>
-      <p>Je suis en 3<sup>e</sup> année de BUT Informatique, dans le parcours <b>IAMSI</b> (Intégration d'applications et management du système d'information), en formation initiale. Cette année, je suis aussi, en parallèle et en e-learning, une <b>L3 MTS</b> (Management, Technologies et Sciences) à l'IAE Montpellier.</p>
-      <p>Ce qui m'intéresse le plus dans l'informatique, c'est le lien entre la technique et les métiers&nbsp;: comprendre un besoin, organiser une équipe, coordonner un projet jusqu'au rendu. J'aime moins le code pour lui-même que ce qu'il permet d'organiser. C'est pour cela que je me tourne vers le management, avec un but précis&nbsp;: commander une équipe sur le terrain, comme officier de gendarmerie.</p>
-      <dl class="facts">
-        <div><dt>Formation</dt><dd>BUT Informatique, 3<sup>e</sup> année</dd></div>
-        <div><dt>Parcours</dt><dd>IAMSI</dd></div>
-        <div><dt>En parallèle</dt><dd>L3 MTS, IAE Montpellier</dd></div>
-        <div><dt>Stage</dt><dd>GSI-Concept, dès le 5 avril 2027</dd></div>
-      </dl>
+      <p class="lead">Je m'appelle Nathan, j'ai 20 ans, et ce qui me plaît dans l'informatique, ce n'est pas le code pour lui-même&nbsp;: c'est ce qu'il permet d'organiser.</p>
+      <p>J'aime faire <b>le lien entre la technique et les métiers</b>&nbsp;: comprendre un besoin, organiser une équipe, coordonner un projet jusqu'au rendu. Je suis rigoureux, sérieux et curieux.</p>
+      <p>C'est pour cela que j'étudie les deux côtés à la fois. À l'IUT, je termine mon <b>BUT Informatique</b>. En parallèle, je suis en ligne la <b>licence L3 MTS</b> (Management, Technologies et Sciences) de l'IAE Montpellier, pour apprendre le management.</p>
+      <p>Tout cela sert un but précis&nbsp;: commander une équipe sur le terrain, comme <a href="#objectif"><b>officier de gendarmerie</b></a>.</p>
 
-      <h3 class="sub">Ma formation</h3>
-      <ol class="timeline">
-        <li><div class="when">2024</div><h4>Bac général</h4><p>Spécialités mathématiques, NSI et SES.</p></li>
-        <li><div class="when">2024-2025 · BUT 1</div><h4>Les bases</h4><p>Programmation, bases de données, premiers projets en équipe, dont l'interface du <a href="projet-pokemon-tcg.html">jeu Pokémon TCG</a>.</p></li>
-        <li><div class="when">2025-2026 · BUT 2</div><h4>Le parcours IAMSI</h4><p>Gestion de projet agile et intégration d'applications&nbsp;: <a href="projet-ctf.html">le CTF Snow Bear</a> comme Scrum Master, puis <a href="projet-gate-k.html">Gate K</a> avec toute la classe.</p></li>
-        <li class="now"><div class="when">2026-2027 · BUT 3 + L3 MTS · aujourd'hui</div><h4>La double compétence</h4><p>Chef de projet de <a href="projet-pochette.html">Pochette</a>, un PGI d'association, développement d'<a href="projet-dolibarr.html">un module Dolibarr</a> et, à l'IAE, <a href="projet-l3-mts.html">la L3 MTS</a>. Stage de 16 semaines chez GSI-Concept à partir du 5 avril 2027.</p></li>
+      <h3 class="sub">Mon parcours, année par année</h3>
+      <ol class="annees">
+        <li><div class="when">2024</div><div><h4>Bac général</h4><p>Spécialités mathématiques, NSI et SES.</p></div></li>
+        <li><div class="when">2024-2025</div><div><h4>BUT 1 · Les bases</h4><p>Programmation, bases de données et premiers projets en équipe.</p><p class="liens"><a href="projet-pokemon-tcg.html">Pokémon TCG</a></p></div></li>
+        <li><div class="when">2025-2026</div><div><h4>BUT 2 · Le travail en équipe</h4><p>Gestion de projet agile et intégration d'applications, dans le parcours IAMSI (Intégration d'applications et management du système d'information).</p><p class="liens"><a href="projet-ctf.html">CTF Snow Bear</a><a href="projet-gate-k.html">Gate K</a></p></div></li>
+        <li><div class="when">Avril-juin 2026</div><div><h4>Stage chez Schneider Electric</h4><p>8 semaines à l'usine d'Alès&nbsp;: une passerelle entre les caméras de contrôle et le logiciel qualité, et des écrans à encre électronique dans l'atelier.</p><p class="liens"><a href="stage-schneider.html">Voir le stage</a></p></div></li>
+        <li class="now"><div class="when">2026-2027<span>Aujourd'hui</span></div><div><h4>BUT 3 + L3 MTS · La double compétence</h4><p>Chef de projet à l'IUT, et le management à l'IAE avec la licence L3 MTS.</p><p class="liens"><a href="projet-pochette.html">Pochette</a><a href="projet-dolibarr.html">Module Dolibarr</a><a href="projet-l3-mts.html">L3 MTS</a></p></div></li>
+        <li><div class="when">Avril 2027</div><div><h4>Stage chez GSI-Concept</h4><p>16 semaines à partir du 5 avril, chez un éditeur de logiciels pour les collectivités territoriales.</p></div></li>
       </ol>
     </section>
 
@@ -151,12 +148,16 @@
         <caption>Rappel des niveaux 2</caption>
         <thead><tr><th scope="col">Apprentissage critique</th><th scope="col">Composante essentielle associée</th><th scope="col">Trace</th><th scope="col">Niveau estimé</th></tr></thead>
         <tbody>
+          <tr><th scope="row"><span class="comp">C1 · Réaliser</span><span class="code">AC21.03</span> Adopter de bonnes pratiques de conception et de programmation</th><td><b>CE1.04</b> en veillant à la qualité du code et à sa documentation</td><td><a href="stage-schneider.html#ac21-03">Stage Schneider&nbsp;: un programme à transmettre</a></td><td>Maîtrise</td></tr>
           <tr><th scope="row"><span class="comp">C2 · Optimiser</span><span class="code">AC22.03</span> Comprendre les enjeux et moyens de sécurisation des données et du code</th><td><b>CE2.04</b> en justifiant les choix et validant les résultats</td><td><a href="projet-ctf.html#ac22-03">CTF Snow Bear&nbsp;: concevoir des défis</a><br><a href="projet-pochette.html#ac22-03">Pochette&nbsp;: une recherche sans faille</a></td><td>Maîtrise</td></tr>
-          <tr><th scope="row"><span class="comp">C3 · Administrer</span><span class="code">AC23.01</span> Concevoir et développer des applications communicantes</th><td><b>CE3.01</b> en sécurisant le système d'information</td><td><a href="projet-gate-k.html#ac23-01">Gate K&nbsp;: le hub et ses webhooks signés</a></td><td>Application</td></tr>
+          <tr><th scope="row"><span class="comp">C3 · Administrer</span><span class="code">AC23.01</span> Concevoir et développer des applications communicantes</th><td><b>CE3.04</b> en assurant la continuité d'activité<br><b>CE3.01</b> en sécurisant le système d'information</td><td><a href="stage-schneider.html#ac23-01">Stage Schneider&nbsp;: machines, écrans et logiciel qualité</a><br><a href="projet-gate-k.html#ac23-01">Gate K&nbsp;: le hub et ses webhooks signés</a></td><td>Maîtrise</td></tr>
           <tr><th scope="row"><span class="comp">C3 · Administrer</span><span class="code">AC23.03</span> Sécuriser les services et données d'un système</th><td><b>CE3.03</b> en appliquant les normes en vigueur et les bonnes pratiques architecturales et de sécurité</td><td><a href="projet-pochette.html#ac23-03">Pochette&nbsp;: les droits de l'espace admin</a></td><td>Maîtrise</td></tr>
           <tr><th scope="row"><span class="comp">C4 · Gérer</span><span class="code">AC24.02</span> Assurer la sécurité des données (intégrité et confidentialité)</th><td><b>CE4.01</b> en respectant les réglementations sur le respect de la vie privée et la protection des données personnelles</td><td><a href="projet-pochette.html#ac24-02">Pochette&nbsp;: anonymisation et export RGPD</a></td><td>Maîtrise</td></tr>
           <tr><th scope="row"><span class="comp">C4 · Gérer</span><span class="code">AC24.03</span> Organiser la restitution de données à travers la programmation et la visualisation</th><td><b>CE4.05</b> en assurant la cohérence et la qualité</td><td><a href="projet-dolibarr.html#ac24-03">Module Dolibarr&nbsp;: tableaux, CSV et PDF</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="comp">C4 · Gérer</span><span class="code">AC24.04</span> Manipuler des données hétérogènes</th><td><b>CE4.05</b> en assurant la cohérence et la qualité</td><td><a href="stage-schneider.html#ac24-04">Stage Schneider&nbsp;: des caméras au logiciel qualité</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="comp">C5 · Conduire</span><span class="code">AC25.01</span> Identifier les processus présents dans une organisation en vue d'améliorer les systèmes d'information</th><td><b>CE5.01</b> en communiquant efficacement avec les différents acteurs d'un projet</td><td><a href="stage-schneider.html#ac25-01">Stage Schneider&nbsp;: le trajet d'une mesure</a></td><td>Maîtrise</td></tr>
           <tr><th scope="row"><span class="comp">C5 · Conduire</span><span class="code">AC25.04</span> Définir et mettre en œuvre une démarche de suivi de projet</th><td><b>CE5.01</b> en communiquant efficacement avec les différents acteurs d'un projet</td><td><a href="projet-ctf.html#ac25-04">CTF Snow Bear&nbsp;: sprints et rétrospectives</a></td><td>Maîtrise</td></tr>
+          <tr><th scope="row"><span class="comp">C6 · Collaborer</span><span class="code">AC26.02</span> Appliquer une démarche pour intégrer une équipe informatique au sein d'une organisation</th><td><b>CE6.01</b> en inscrivant sa démarche au sein d'une équipe pluridisciplinaire</td><td><a href="stage-schneider.html#ac26-02">Stage Schneider&nbsp;: entre l'informatique et l'atelier</a></td><td>Application</td></tr>
           <tr><th scope="row"><span class="comp">C6 · Collaborer</span><span class="code">AC26.03</span> Mobiliser les compétences interpersonnelles pour travailler dans une équipe informatique</th><td><b>CE6.04</b> en développant une communication efficace et collaborative</td><td><a href="projet-ctf.html#ac26-03">CTF Snow Bear</a><br><a href="projet-gate-k.html#ac26-03">Gate K&nbsp;: une équipe de vingt</a></td><td>Maîtrise</td></tr>
         </tbody>
       </table>
@@ -176,7 +177,7 @@
     <!-- ===================== PROJETS ===================== -->
     <section data-step id="projets" aria-labelledby="titre-projets">
       <div class="sec-title"><div class="km">Km<b>15</b></div><h2 id="titre-projets">Projets</h2></div>
-      <p>Six projets, du plus récent au plus ancien. Chaque page présente le contexte et les contraintes, les méthodes, les résultats avec des preuves commentées, ma contribution personnelle et les AC et CE travaillés.</p>
+      <p>Six projets et un stage, du plus récent au plus ancien. Chaque page présente le contexte et les contraintes, les méthodes, les résultats avec des preuves commentées, ma contribution personnelle et les AC et CE travaillés.</p>
 
       <p class="year-label">BUT 3 · 2026-2027</p>
       <div class="projects">
@@ -205,12 +206,18 @@
       <div class="projects">
         <article class="proj">
           <span class="n" aria-hidden="true">4</span>
+          <h3><a href="stage-schneider.html">Stage chez Schneider Electric</a></h3>
+          <div class="meta">Avril-juin 2026 · 8 semaines · Usine d'Alès</div>
+          <p>Une passerelle Python qui transmet les mesures des caméras au logiciel qualité, et des écrans à encre électronique pour les opérateurs.</p>
+        </article>
+        <article class="proj">
+          <span class="n" aria-hidden="true">5</span>
           <h3><a href="projet-gate-k.html">Gate K, le hub des CTF</a></h3>
           <div class="meta">SAÉ 4.01 · Toute la classe · Fédération Française des CTF</div>
           <p>Une plateforme qui centralise les compétitions de cybersécurité hébergées sur CTFd&nbsp;: un compte unique, des scores remontés en temps réel, un bot Discord.</p>
         </article>
         <article class="proj">
-          <span class="n" aria-hidden="true">5</span>
+          <span class="n" aria-hidden="true">6</span>
           <h3><a href="projet-ctf.html">Opération Snow Bear, un CTF</a></h3>
           <div class="meta">SAÉ S3.01 · Équipe de 4 · Scrum Master</div>
           <p>Une compétition de cybersécurité au scénario militaire, sur CTFd&nbsp;: 26 défis, dont trois que j'ai conçus.</p>
@@ -220,7 +227,7 @@
       <p class="year-label">BUT 1 · 2024-2025</p>
       <div class="projects">
         <article class="proj">
-          <span class="n" aria-hidden="true">6</span>
+          <span class="n" aria-hidden="true">7</span>
           <h3><a href="projet-pokemon-tcg.html">Pokémon TCG, interface JavaFX</a></h3>
           <div class="meta">SAÉ S2.01 · Mai-juin 2025 · Équipe</div>
           <p>L'interface graphique d'un jeu de cartes, construite autour d'un moteur de jeu fourni et non modifiable.</p>
@@ -276,6 +283,6 @@
   </aside>
 </div>
 
-<script type="module" src="js/accueil.js?v=20261226h"></script>
+<script type="module" src="js/accueil.js?v=20261226g"></script>
 </body>
 </html>
